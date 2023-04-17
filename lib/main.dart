@@ -22,6 +22,9 @@ import '../housescrrens/notes.dart';
 import '../housescrrens/qusetions.dart';
 import '../housescrrens/reservations.dart';
 
+import 'package:flutter_localizations/flutter_localizations.dart';
+// 1
+
 void main() {
   runApp(pregancy());
 }
@@ -39,6 +42,22 @@ class pregancy extends StatelessWidget {
         ),
       ],
       child: MaterialApp(
+        // 2
+        supportedLocales: [Locale('en'), Locale('ar')],
+        localizationsDelegates: <LocalizationsDelegate<Object>>[
+          GlobalMaterialLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        // 3 to make sure no problem if user choose lang from his phone and app does not support no problem happen and return deafult lang but at first by for loop we check the avaliability of the lang in supported locales
+        localeResolutionCallback: (deviceLocale, supportedLocales) {
+          for (var loacle in supportedLocales) {
+            if (deviceLocale != null &&
+                deviceLocale.languageCode == loacle.languageCode) {
+              return deviceLocale;
+            }
+          }
+          return supportedLocales.first;
+        },
         routes: {
           homepage.homeid: (context) => homepage(),
           guide.guideid: (context) => guide(),
