@@ -25,10 +25,7 @@ class _guideState extends State<guide> {
     return Scaffold(
       appBar: AppBar(
         backgroundColor: kprimarycolor,
-        title: Text(
-          'Guide',
-          style: TextStyle(fontWeight: FontWeight.bold),
-        ),
+        title: Text('guide'),
       ),
       body: Column(
         children: [

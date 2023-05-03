@@ -1,0 +1,82 @@
+{
+  "project_info": {
+    "project_number": "621556283875",
+    "project_id": "pregancy-c3863",
+    "storage_bucket": "pregancy-c3863.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:621556283875:android:1bacefa829d981b6cc88d6",
+        "android_client_info": {
+          "package_name": "com.example.pregancy"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "621556283875-n46nbfu152059vro3fbvpi8eqn5m6bpc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7m7C61dtiX3ivft-Opo77tjzsoQCyO0s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "621556283875-n46nbfu152059vro3fbvpi8eqn5m6bpc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "621556283875-ejm47nhetvcfmn3rpe7api87e0hgonfd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.pregancy"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:621556283875:android:310f67f99533c1fbcc88d6",
+        "android_client_info": {
+          "package_name": "com.example.pregancydoctor"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "621556283875-n46nbfu152059vro3fbvpi8eqn5m6bpc.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC7m7C61dtiX3ivft-Opo77tjzsoQCyO0s"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "621556283875-n46nbfu152059vro3fbvpi8eqn5m6bpc.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "621556283875-ejm47nhetvcfmn3rpe7api87e0hgonfd.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.pregancy"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

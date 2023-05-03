@@ -1,5 +1,7 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:pregancy/cubit/calender_cubit/calender_cubit.dart';
 import 'package:pregancy/cubit/kickcounter_cubit/kickcounter_cubit.dart';
 import 'package:pregancy/housescrrens/addnotes.dart';
 import 'package:pregancy/housescrrens/anemiahighrisk.dart';
@@ -8,6 +10,7 @@ import 'package:pregancy/housescrrens/diabiteshighrisk.dart';
 import 'package:pregancy/housescrrens/diabiteslowrisk.dart';
 import 'package:pregancy/housescrrens/preeclamcyahighrisk.dart';
 import 'package:pregancy/housescrrens/preeclamcylowrisk.dart';
+
 import 'package:pregancy/screens/gyms.dart';
 import 'package:pregancy/screens/home_page.dart';
 import 'package:pregancy/screens/hospitalis.dart';
@@ -23,9 +26,16 @@ import '../housescrrens/qusetions.dart';
 import '../housescrrens/reservations.dart';
 
 import 'package:flutter_localizations/flutter_localizations.dart';
-// 1
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
+import 'package:flutter_gen/gen_l10n/app_localizations.dart';
 
-void main() {
+import 'firebase_options.dart';
+
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  await Firebase.initializeApp(
+    options: DefaultFirebaseOptions.currentPlatform,
+  );
   runApp(pregancy());
 }
 
@@ -37,27 +47,17 @@ class pregancy extends StatelessWidget {
         BlocProvider(
           create: (context) => kickcouter(),
         ),
+        BlocProvider(create: (context) => CalenderCubit()),
         BlocProvider(
           create: (context) => NavgationCubit(),
         ),
       ],
       child: MaterialApp(
-        // 2
-        supportedLocales: [Locale('en'), Locale('ar')],
-        localizationsDelegates: <LocalizationsDelegate<Object>>[
-          GlobalMaterialLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
-        // 3 to make sure no problem if user choose lang from his phone and app does not support no problem happen and return deafult lang but at first by for loop we check the avaliability of the lang in supported locales
-        localeResolutionCallback: (deviceLocale, supportedLocales) {
-          for (var loacle in supportedLocales) {
-            if (deviceLocale != null &&
-                deviceLocale.languageCode == loacle.languageCode) {
-              return deviceLocale;
-            }
-          }
-          return supportedLocales.first;
-        },
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        locale: Locale('en', ''),
+
+        // onGenerateTitle: (context) => AppLocalizations.of(context)!.home,
         routes: {
           homepage.homeid: (context) => homepage(),
           guide.guideid: (context) => guide(),
