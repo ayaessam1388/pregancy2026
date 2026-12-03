@@ -4,11 +4,13 @@ import 'package:pregancy/patient/HomePatientscrrens/guide/guidesubpage.dart';
 
 
 class AboutAppScreen extends StatelessWidget {
+  const AboutAppScreen({super.key});
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
         appBar: AppBar(
-          title: Text('About App'),
+          title: const Text('About App'),
           backgroundColor: kprimarycolor,
         ),
         body: SingleChildScrollView(

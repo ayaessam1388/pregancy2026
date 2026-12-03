@@ -1,7 +1,12 @@
 import 'package:flutter/material.dart';
 
 class customtextformfield extends StatelessWidget {
-  customtextformfield({this.hinttext, this.onchanged, this.labeltext, });
+  customtextformfield({super.key, 
+    this.hinttext,
+    this.onchanged,
+    this.labeltext,
+    required String? Function(dynamic value) valuevaldiation,
+  });
   String? hinttext;
   String? labeltext;
   Function(String)? onchanged;
@@ -13,16 +18,17 @@ class customtextformfield extends StatelessWidget {
         if (value!.isEmpty) {
           return 'field required';
         }
+        return null;
       },
       onChanged: onchanged,
       decoration: InputDecoration(
           labelText: labeltext,
           hintText: hinttext,
-          hintStyle: TextStyle(color: Colors.grey),
-          enabledBorder: OutlineInputBorder(
+          hintStyle: const TextStyle(color: Colors.grey),
+          enabledBorder: const OutlineInputBorder(
               borderSide:
                   BorderSide(color: Color.fromARGB(255, 233, 221, 221))),
-          border: OutlineInputBorder(
+          border: const OutlineInputBorder(
               borderSide:
                   BorderSide(color: Color.fromARGB(255, 233, 216, 216)))),
     );

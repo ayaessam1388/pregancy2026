@@ -4,6 +4,8 @@ import 'package:intl/intl.dart';
 import 'buttonHeaderWidget.dart';
 
 class DatetimePickerWidget extends StatefulWidget {
+  const DatetimePickerWidget({super.key});
+
   @override
   _DatetimePickerWidgetState createState() => _DatetimePickerWidgetState();
 }
@@ -12,12 +14,8 @@ class _DatetimePickerWidgetState extends State<DatetimePickerWidget> {
   late DateTime dateTime;
 
   String getText() {
-    if (dateTime == null) {
-      return 'Select DateTime';
-    } else {
-      return DateFormat('MM/dd/yyyy HH:mm').format(dateTime);
+    return DateFormat('MM/dd/yyyy HH:mm').format(dateTime);
     }
-  }
 
   @override
   Widget build(BuildContext context) => ButtonHeaderWidget(
@@ -59,7 +57,7 @@ class _DatetimePickerWidgetState extends State<DatetimePickerWidget> {
   }
 
   Future<TimeOfDay?> pickTime(BuildContext context) async {
-    final initialTime = TimeOfDay(hour: 9, minute: 0);
+    const initialTime = TimeOfDay(hour: 9, minute: 0);
     final newTime = await showTimePicker(
       context: context,
       initialTime: dateTime != null

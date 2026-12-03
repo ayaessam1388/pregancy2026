@@ -3,23 +3,27 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 
 class hospitalis extends StatelessWidget {
   static String hospitalisid = 'hospitalis';
+
+  const hospitalis({super.key});
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
+    return const MaterialApp(
       home: Home(),
     );
   }
 }
 
 class Home extends StatefulWidget {
+  const Home({super.key});
+
   @override
   _HomeState createState() => _HomeState();
 }
 
 class _HomeState extends State<Home> {
   GoogleMapController? mapController; //contrller for Google map
-  Set<Marker> markers = Set(); //markers for google map
-  LatLng showLocation = LatLng(27.7089427, 85.3086209);
+  Set<Marker> markers = {}; //markers for google map
+  LatLng showLocation = const LatLng(27.7089427, 85.3086209);
   //location to show in map
 
   @override
@@ -28,7 +32,7 @@ class _HomeState extends State<Home> {
       //add marker on google map
       markerId: MarkerId(showLocation.toString()),
       position: showLocation, //position of marker
-      infoWindow: InfoWindow(
+      infoWindow: const InfoWindow(
         //popup info
         title: 'My Custom Title ',
         snippet: 'My Custom Subtitle',
@@ -44,7 +48,7 @@ class _HomeState extends State<Home> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text("Google Map in Flutter"),
+        title: const Text("Google Map in Flutter"),
         backgroundColor: Colors.deepPurpleAccent,
       ),
       body: GoogleMap(

@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 
 class custoumbutton extends StatelessWidget {
-  custoumbutton({this.onTap, required this.text});
+  custoumbutton({super.key, this.onTap, required this.text});
   String text;
   VoidCallback? onTap;
   @override
@@ -12,14 +12,14 @@ class custoumbutton extends StatelessWidget {
       child: Container(
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(12),
-            border: Border.all(color: Color.fromARGB(255, 233, 221, 221)),
+            border: Border.all(color: const Color.fromARGB(255, 233, 221, 221)),
             color: kprimarycolor),
         width: 120,
         height: 50,
         child: Center(
           child: Text(
             text,
-            style: TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold),
+            style: const TextStyle(color: Colors.white,fontSize: 18,fontWeight: FontWeight.bold),
           ),
         ),
       ),

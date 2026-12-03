@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:pregancy/constants.dart';
+import 'package:pregancy/patient/constants.dart';
 
 class GuideSubContainer extends StatelessWidget {
-  GuideSubContainer({required this.text, required this.onTap});
+  const GuideSubContainer({super.key, required this.text, required this.onTap});
   final String text;
   final VoidCallback onTap;
 
@@ -11,7 +11,7 @@ class GuideSubContainer extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
             border: Border(
                 left: BorderSide(color: Colors.transparent),
                 top: BorderSide(color: Colors.transparent),
@@ -25,7 +25,7 @@ class GuideSubContainer extends StatelessWidget {
           padding: const EdgeInsets.only(left: 10, top: 10),
           child: Text(
             text,
-            style: TextStyle(
+            style: const TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 25,
                 color: kprimarycolor),

@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:pregancy/constants.dart';
+import 'package:pregancy/patient/constants.dart';
 
 class GuideContainer extends StatelessWidget {
-  GuideContainer({required this.text, this.onPressed});
+  GuideContainer({super.key, required this.text, this.onPressed});
   VoidCallback? onPressed;
   final String text;
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
           border: Border(
         left: BorderSide(color: Colors.transparent),
         top: BorderSide(color: Colors.transparent),
@@ -25,13 +25,14 @@ class GuideContainer extends StatelessWidget {
           children: [
             Text(
               text,
-              style: TextStyle(
+              style: const TextStyle(
                   fontWeight: FontWeight.bold,
                   fontSize: 25,
                   color: kprimarycolor),
             ),
-            Spacer(),
-            IconButton(onPressed: onPressed, icon: Icon(Icons.arrow_drop_down)),
+            const Spacer(),
+            IconButton(
+                onPressed: onPressed, icon: const Icon(Icons.arrow_drop_down)),
           ],
         ),
       ),

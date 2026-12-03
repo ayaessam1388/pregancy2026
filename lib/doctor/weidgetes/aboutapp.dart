@@ -1,5 +1,7 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:pregancydoctor/screens/about_app_screen.dart';
+import 'package:pregancy/doctor/constants.dart';
+import 'package:pregancy/doctor/screens/about_app_screen.dart';
 
 class aboutapp extends StatelessWidget {
   const aboutapp({
@@ -10,9 +12,9 @@ class aboutapp extends StatelessWidget {
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(
+        const Icon(
           Icons.settings_input_svideo_outlined,
-          color: Color(0xffE57A7A),
+          color: kprimarycolor,
           size: 35,
         ),
         Expanded(
@@ -24,12 +26,12 @@ class aboutapp extends StatelessWidget {
               onPressed: () {
                 Navigator.push(context,
                     MaterialPageRoute(builder: (BuildContext context) {
-                  return AboutAppScreen();
+                  return const AboutAppScreen();
                 }));
               },
               child: Text(
-                'about app',
-                style: TextStyle(fontSize: 20),
+                'aboutapp'.tr(),
+                style: const TextStyle(fontSize: 20),
               ),
             ),
           ),

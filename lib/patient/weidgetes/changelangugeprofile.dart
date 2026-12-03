@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 
 class changelanguageprofile extends StatelessWidget {
-  changelanguageprofile({required this.onpressed});
+  changelanguageprofile({super.key, required this.onpressed});
   VoidCallback onpressed;
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Icon(
+        const Icon(
           Icons.language_outlined,
           color: Color(0xffE57A7A),
           size: 35,
@@ -17,18 +17,18 @@ class changelanguageprofile extends StatelessWidget {
             width: double.infinity,
             height: 50,
             alignment: AlignmentDirectional.center,
-            child: Text(
+            child: const Text(
               'language',
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.w500),
             ),
           ),
         ),
-        SizedBox(
+        const SizedBox(
           width: 170,
         ),
         IconButton(
             onPressed: onpressed,
-            icon: Icon(
+            icon: const Icon(
               Icons.arrow_drop_down_sharp,
               size: 33,
               color: Colors.grey,

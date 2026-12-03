@@ -2,7 +2,7 @@ name: pregancy
 description: A new Flutter project.
 # The following line prevents the package from being accidentally published to
 # pub.dev using `flutter pub publish`. This is preferred for private packages.
-publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+publish_to: "none" # Remove this line if you wish to publish to pub.dev
 
 # The following defines the version and build number for your application.
 # A version number is three numbers separated by dots, like 1.2.43
@@ -19,7 +19,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: '>=2.19.4 <3.0.0'
+  sdk: ">=2.19.6 <3.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -28,34 +28,58 @@ environment:
 # the latest version available on pub.dev. To see which dependencies have newer
 # versions available, run `flutter pub outdated`.
 dependencies:
-
-  flutter_localizations: 
-    sdk: flutter
- 
+  awesome_dialog: null
+  build_runner: ^2.4.6
+  cloud_firestore: null
   cupertino_icons: ^1.0.2
-  ionicons: ^0.2.2
+  dio: null
+  firebase_auth: null
+  firebase_core: null
+  firebase_storage: null
   flutter:
     sdk: flutter
-  flutter_bloc: ^8.1.2
-  table_calendar: ^3.0.8
-  google_maps_flutter: ^2.2.5
-  firebase_core: ^2.9.0
-  sizer: ^2.0.15 
-  firebase_auth: ^4.4.1
-  cloud_firestore: ^4.5.0
+  flutter_bloc: null
+ 
 
+  flutter_phone_direct_caller: null
+  flutter_secure_storage: null
+  geocoding: null
+  geolocator: null
+  google_maps_flutter: null
+  image_picker: null
+  intl_translation: null
+  omni_datetime_picker: null
+  open_file: null
+  path_provider: null
+  provider: null
+  shared_preferences: null
+  sizer: null
+  syncfusion_flutter_pdf: null
+  table_calendar: null
+  time_range_picker: null
+  url_launcher: null
+  uuid: null
+  easy_localization: ^3.0.4
+  firebase_ml_model_downloader: ^0.2.4+10
+  tflite_flutter: ^0.10.4
 
+flutter_intl:
+  enabled: true
+  class_name: AppLocalizations
 dev_dependencies:
-
-  # The "flutter_lints" package below contains a set of recommended lints to
-  # encourage good coding practices. The lint set provided by the package is
-  # activated in the `analysis_options.yaml` file located at the root of your
-  # package. See that file for information about deactivating specific lint
-  # rules and activating additional ones.
   flutter_lints: ^2.0.0
-  intl: ^0.17.0-nullsafety.2
+  flutter_gen: null
+  flutter_intl: ^0.0.1
+  flutter_launcher_icons: ^0.13.1
   flutter_test:
     sdk: flutter
+
+
+flutter_launcher_icons:
+  android: "launcher_icon"
+  ios: true
+  image_path: "assets/images/logo22.jpeg"
+
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -70,6 +94,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
+    - assets/translations/
   #   - images/a_dot_ham.jpeg
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

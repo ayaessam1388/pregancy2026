@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-import '../constants.dart';
 
 class periodofpregancy extends StatelessWidget {
   const periodofpregancy({
@@ -14,7 +13,7 @@ class periodofpregancy extends StatelessWidget {
         alignment: AlignmentDirectional.centerEnd,
         height: 200,
         width: 100,
-        child: Column(
+        child: const Column(
           mainAxisSize: MainAxisSize.min,
           children: [
             Row(
@@ -66,11 +65,6 @@ class periodofpregancy extends StatelessWidget {
             ),
             SizedBox(
               height: 30,
-            ),
-            Divider(
-              color: kprimarycolor,
-              thickness: 10,
-              endIndent: 30,
             ),
           ],
         ),

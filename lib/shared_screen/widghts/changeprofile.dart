@@ -1,11 +1,13 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:pregancy/doctor/constants.dart';
+import 'package:pregancy/shared_screen/change_profile_screen.dart';
 
-import '../screens/change_profile_screen.dart';
 
-class changeprofileDoctor extends StatelessWidget {
+
+class changeprofile extends StatelessWidget {
   static String changeprofileid = 'changeprofile';
-  const changeprofileDoctor({
+  const changeprofile({
     super.key,
   });
 
@@ -26,15 +28,15 @@ class changeprofileDoctor extends StatelessWidget {
             child: MaterialButton(
               onPressed: () {
                 Navigator.pushNamed(
-                    context, ChangeDoctorProfile.ChangeDoctorProfileid);
+                    context, ChangePatientProfile.ChangePatientProfileid);
                 // Navigator.push(context,
                 //     MaterialPageRoute(builder: (BuildContext context) {
                 //   return ChangeDoctorProfile();
                 // }));
               },
-              child: const Text(
-                ' Change profile',
-                style: TextStyle(fontSize: 20),
+              child:  Text(
+                'changeprofile'.tr(),
+                style: const TextStyle(fontSize: 20),
               ),
             ),
           ),

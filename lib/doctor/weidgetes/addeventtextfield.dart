@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 
 class addeventTextField extends StatelessWidget {
-  addeventTextField({required this.hint, required this.controller});
+  addeventTextField({super.key, required this.hint, required this.controller});
   String hint;
   TextEditingController controller;
   @override
@@ -16,13 +16,13 @@ class addeventTextField extends StatelessWidget {
       decoration: InputDecoration(
         labelText: hint ?? '',
         focusedBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: kprimarycolor, width: 1.5),
+          borderSide: const BorderSide(color: kprimarycolor, width: 1.5),
           borderRadius: BorderRadius.circular(
             10.0,
           ),
         ),
         enabledBorder: OutlineInputBorder(
-          borderSide: BorderSide(color: kprimarycolor, width: 1.5),
+          borderSide: const BorderSide(color: kprimarycolor, width: 1.5),
           borderRadius: BorderRadius.circular(
             10.0,
           ),

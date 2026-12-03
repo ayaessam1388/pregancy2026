@@ -1,6 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:pregancy/patient/constants.dart';
 
 class doctorInfo extends StatefulWidget {
   static String doctorInfoid = 'doctorInfo';

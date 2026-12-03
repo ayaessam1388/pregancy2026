@@ -1,11 +1,21 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'dart:typed_data';
+
+import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_ml_model_downloader/firebase_ml_model_downloader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pregancydoctor/cubit/prediction_doctor_cubit/predictionDoctor_cubit.dart';
-import '../weidgetes/custombutton.dart';
+import 'package:pregancy/doctor/cubit/cubit/predictionDoctor_cubit.dart';
+import 'package:pregancy/doctor/screens/DoctorLayout.dart';
+import 'package:pregancy/doctor/weidgetes/custom_button.dart';
+import 'package:pregancy/doctor/weidgetes/predectiondoctor.dart';
+import 'package:tflite_flutter/tflite_flutter.dart';
+
+import '../../patient/constants.dart';
 
 class predection extends StatefulWidget {
   static String predectionid = 'predection';
+
+  const predection({super.key});
 
   @override
   State<predection> createState() => _predectionState();
@@ -14,6 +24,7 @@ class predection extends StatefulWidget {
 class _predectionState extends State<predection> {
   GlobalKey<FormState> formkey = GlobalKey();
   TextEditingController Age = TextEditingController();
+  TextEditingController email = TextEditingController();
   TextEditingController FamHisto = TextEditingController();
   TextEditingController ChronicHtn = TextEditingController();
   TextEditingController ChronicDiabetes = TextEditingController();
@@ -28,14 +39,45 @@ class _predectionState extends State<predection> {
   TextEditingController Platelet = TextEditingController();
   TextEditingController SerumCreatinine = TextEditingController();
   TextEditingController HDL = TextEditingController();
-  TextEditingController OGTT = TextEditingController();
+
   TextEditingController BloodSugar = TextEditingController();
   TextEditingController BodyTemperature = TextEditingController();
   TextEditingController HeartRate = TextEditingController();
+  FocusNode age = FocusNode();
+  FocusNode Email = FocusNode();
+  FocusNode famHisto = FocusNode();
+  FocusNode chronicHtn = FocusNode();
+  FocusNode chronicDiabetes = FocusNode();
+  FocusNode bMI = FocusNode();
+  FocusNode sysBp = FocusNode();
+  FocusNode diaBp = FocusNode();
+  FocusNode hb = FocusNode();
+  FocusNode hematocrit = FocusNode();
+  FocusNode mCH = FocusNode();
+  FocusNode mCHC = FocusNode();
+  FocusNode mCV = FocusNode();
+  FocusNode platelet = FocusNode();
+  FocusNode serumCreatinine = FocusNode();
+  FocusNode hDL = FocusNode();
 
+  FocusNode bloodSugar = FocusNode();
+  FocusNode bodyTemperature = FocusNode();
+  FocusNode heartRate = FocusNode();
+  late Interpreter interpreter;
+
+  @override
+  void initState() {
+    super.initState();
+    // Call the model function to download and initialize the TensorFlow Lite model
+    model();
+  }
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        title: Text('predection'.tr()),
+        backgroundColor: kprimarycolor,
+      ),
       body: SingleChildScrollView(
         child: Padding(
           padding: const EdgeInsets.all(40.0),
@@ -43,890 +85,45 @@ class _predectionState extends State<predection> {
             key: formkey,
             child: Column(
               children: [
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Age',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value) {
-                              if (value!.isEmpty) {
-                                return 'field must not be empty';
-                              } else if (int.parse(Age.text) < 20 ||
-                                  int.parse(Age.text) > 50) {
-                                return 'please enter age between 20 and 50';
-                              }
-                            },
-                            controller: Age,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Fam histo',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.text,
-                            validator: (value) {
-                              if (value!.isEmpty) {
-                                return 'field must not be empty';
-                              }
-                            },
-                            controller: FamHisto,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'chronic Htn',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value) {
-                              if (value!.isEmpty) {
-                                return 'field must not be empty';
-                              }
-                            },
-                            controller: ChronicHtn,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'chronic diabetes',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-    keyboardType: TextInputType.number,
-    validator: (value)
-    {
-    if(value!.isEmpty)
-    {
-    return 'field must not be empty';
-    }},
-                            controller: ChronicDiabetes,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'BMI',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-    keyboardType: TextInputType.number,
-    validator: (value)
-    {
-    if(value!.isEmpty)
-    {
-    return 'field must not be empty';
-    }},
-                            controller: BMI,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Sys BP',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-    keyboardType: TextInputType.number,
-    validator: (value)
-    {
-    if(value!.isEmpty)
-    {
-    return 'field must not be empty';
-    }},
-                            controller: SysBp,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Dia BP',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            controller: DiaBp,
-    keyboardType: TextInputType.number,
-    validator: (value)
-    {
-    if(value!.isEmpty)
-    {
-    return 'field must not be empty';
-    }},
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Hb',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-    keyboardType: TextInputType.number,
-    validator: (value)
-    {
-    if(value!.isEmpty)
-    {
-    return 'field must not be empty';
-    }},
-                            controller: Hb,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Hematocrit',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: Hematocrit,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'MCH',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: MCH,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'MCHC',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: MCHC,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'MCV',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: MCV,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Platelet',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: Platelet,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'HDL',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: HDL,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'OGTT',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: OGTT,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Blood Sugar',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: BloodSugar,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Body temperature',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: BodyTemperature,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 10,
-                ),
-                Container(
-                  height: 30,
-                  width: 400,
-                  child: Row(
-                    mainAxisSize: MainAxisSize.max,
-                    children: [
-                      Text(
-                        'Heart Rate',
-                        style: TextStyle(
-                          fontWeight: FontWeight.bold,
-                          fontSize: 15,
-                        ),
-                      ),
-                      Spacer(
-                        flex: 3,
-                      ),
-                      SizedBox(
-                        height: 50,
-                        width: 200,
-                        child: Container(
-                          color: Colors.grey[400],
-                          height: 10,
-                          child: TextFormField(
-                            keyboardType: TextInputType.number,
-                            validator: (value)
-                            {
-                              if(value!.isEmpty)
-                              {
-                                return 'field must not be empty';
-                              }},
-                            controller: HeartRate,
-                            style: TextStyle(
-                              fontSize: 15.0,
-                              color: Colors.black,
-                            ),
-                            //maxLength: 2,
-                            //keyboardType: TextInputType.number,
-                            decoration: InputDecoration(
-                              border: OutlineInputBorder(),
-                            ),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                SizedBox(
-                  height: 30,
-                ),
+                predectiondoctorweidget(
+                    Age: Age,
+                    email: email,
+                    FamHisto: FamHisto,
+                    ChronicHtn: ChronicHtn,
+                    ChronicDiabetes: ChronicDiabetes,
+                    BMI: BMI,
+                    SysBp: SysBp,
+                    DiaBp: DiaBp,
+                    Hb: Hb,
+                    Hematocrit: Hematocrit,
+                    MCH: MCH,
+                    MCHC: MCHC,
+                    MCV: MCV,
+                    Platelet: Platelet,
+                    SerumCreatinine: SerumCreatinine,
+                    HDL: HDL,
+
+                    age: age,
+                    Email: Email,
+                    famHisto: famHisto,
+                    chronicHtn: chronicHtn,
+                    chronicDiabetes: chronicDiabetes,
+                    bMI: bMI,
+                    sysBp: sysBp,
+                    diaBp: diaBp,
+                    hb: hb,
+                    hematocrit: hematocrit,
+                    mCH: mCH,
+                    mCHC: mCHC,
+                    mCV: mCV,
+                    platelet: platelet,
+                    serumCreatinine: serumCreatinine,
+                    hDL: hDL,
+              ),
                 custoumbutton(
                     onTap: () {
+                      const Text('Patient At low risk for anemia');
+
                       if (formkey.currentState!.validate()) {
                         BlocProvider.of<PredictionDoctorCubit>(context)
                             .predictionform(
@@ -945,10 +142,43 @@ class _predectionState extends State<predection> {
                                 Platelet: Platelet.text,
                                 SerumCreatinine: SerumCreatinine.text,
                                 HDL: HDL.text,
-                                OGTT: OGTT.text,
-                                BloodSugar: BloodSugar.text,
-                                BodyTemperature: BodyTemperature.text,
-                                HeartRate: HeartRate.text);
+                                email: email.text);
+                        performPrediction();
+                        Future.delayed(const Duration(seconds: 2), () {
+                          Navigator.pushNamed(context, DoctorLayout.homeid);
+                        });
+                      } else {
+                        if (Age.text.isEmpty) {
+                          age.requestFocus();
+                        } else if (FamHisto.text.isEmpty) {
+                          famHisto.requestFocus();
+                        } else if (ChronicHtn.text.isEmpty) {
+                          chronicHtn.requestFocus();
+                        } else if (ChronicDiabetes.text.isEmpty) {
+                          chronicDiabetes.requestFocus();
+                        } else if (BMI.text.isEmpty) {
+                          bMI.requestFocus();
+                        } else if (SysBp.text.isEmpty) {
+                          sysBp.requestFocus();
+                        } else if (DiaBp.text.isEmpty) {
+                          diaBp.requestFocus();
+                        } else if (Hematocrit.text.isEmpty) {
+                          hematocrit.requestFocus();
+                        } else if (MCH.text.isEmpty) {
+                          mCH.requestFocus();
+                        } else if (MCHC.text.isEmpty) {
+                          mCHC.requestFocus();
+                        } else if (MCV.text.isEmpty) {
+                          mCV.requestFocus();
+                        } else if (Platelet.text.isEmpty) {
+                          platelet.requestFocus();
+                        } else if (SerumCreatinine.text.isEmpty) {
+                          serumCreatinine.requestFocus();
+                        } else if (HDL.text.isEmpty) {
+                          hDL.requestFocus();
+                        } else if (email.text.isEmpty) {
+                          Email.requestFocus();
+                        }
                       }
                     },
                     text: 'predict')
@@ -959,4 +189,141 @@ class _predectionState extends State<predection> {
       ),
     );
   }
+  // void performPrediction() {
+  //   // Prepare input data for the model
+  //   final inputData = Float32List.fromList([
+  //     double.parse(Age.text),
+  //     double.parse(FamHisto.text),
+  //     double.parse(ChronicHtn.text),
+  //     double.parse(ChronicDiabetes.text),
+  //     double.parse(BMI.text),
+  //     double.parse(SysBp.text),
+  //     double.parse(DiaBp.text),
+  //     double.parse(Hb.text),
+  //     double.parse(Hematocrit.text),
+  //     double.parse(MCH.text),
+  //     double.parse(MCHC.text),
+  //     double.parse(MCV.text),
+  //     double.parse(Platelet.text),
+  //     double.parse(SerumCreatinine.text),
+  //     double.parse(HDL.text),
+  //     double.parse(BloodSugar.text),
+  //     double.parse(BodyTemperature.text),
+  //     double.parse(HeartRate.text),
+  //   ]);
+  //
+  //   // Convert Float32List to Uint8List
+  //   final inputUint8List = Uint8List.view(inputData.buffer);
+  //
+  //   // Assuming you have initialized the 'interpreter' instance
+  //   interpreter.allocateTensors();
+  //   interpreter.getInputTensor(0).data = inputUint8List;
+  //   interpreter.invoke();
+  //
+  //   // Retrieve output tensor data
+  //   final outputData = interpreter.getOutputTensor(0).data;
+  //
+  //   // Process the output data
+  //   // For example, display the prediction result
+  //   displayPredictionResult(outputData);
+  // }
+  void performPrediction() {
+    // Prepare input data for the model
+    final inputData = Float32List.fromList([
+      double.parse(Age.text),
+      // Assuming other fields are double values
+      double.parse(SysBp.text),
+      double.parse(DiaBp.text),
+      // Convert string value to double if applicable, otherwise use a default value
+      FamHisto.text.isNotEmpty ? 1.0 : 0.0, // Example: If not empty, assign 1.0, otherwise assign 0.0
+      double.parse(ChronicHtn.text),
+      double.parse(ChronicDiabetes.text),
+      double.parse(BMI.text),
+      double.parse(Hb.text),
+      double.parse(Hematocrit.text),
+      double.parse(MCH.text),
+      double.parse(MCHC.text),
+      double.parse(MCV.text),
+      double.parse(Platelet.text),
+      double.parse(SerumCreatinine.text),
+      double.parse(HDL.text),
+
+    ]);
+
+    // Convert Float32List to Uint8List
+    final inputUint8List = Uint8List.view(inputData.buffer);
+
+    // Assuming you have initialized the 'interpreter' instance
+    interpreter.allocateTensors();
+    interpreter.getInputTensor(0).data = inputUint8List;
+    interpreter.invoke();
+
+    // Retrieve output tensor data
+    final outputData = interpreter.getOutputTensor(0).data;
+
+    // Process the output data
+    // For example, display the prediction result
+    displayPredictionResult(outputData);
+  }
+
+  void displayPredictionResult(Uint8List outputData) {
+    // Convert the list of bytes into a list of doubles
+    final List<double> probabilities = outputData.map((byte) => byte / 255.0).toList();
+
+    // Assuming you have a list of class labels
+    final List<String> classLabels = ['Patient at high risk of Diabetes', 'Patient at high risk of pre-eclampsia' , 'Patient at high risk of anemia','Patient has another risk']; // Replace with your actual class labels
+// Replace with your actual class labels
+
+    // Find the index of the class with the highest probability
+    final int predictedClassIndex = probabilities.indexOf(probabilities.reduce((curr, next) => curr > next ? curr : next));
+
+    // Get the predicted class label
+    final String predictedClassLabel = classLabels[predictedClassIndex];
+
+    // Display prediction result in an AlertDialog
+    showDialog(
+      context: context,
+      builder: (BuildContext context) {
+        return AlertDialog(
+          title: const Text('Prediction Result'),
+          content: Text('Prediction: $predictedClassLabel'),
+          actions: [
+            TextButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('OK'),
+            ),
+          ],
+        );
+      },
+    );
+  }
+  void model() {
+    FirebaseModelDownloader.instance
+        .getModel(
+      "EarlyDetection",
+      FirebaseModelDownloadType.localModel,
+      FirebaseModelDownloadConditions(
+        iosAllowsCellularAccess: true,
+        iosAllowsBackgroundDownloading: false,
+        androidChargingRequired: false,
+        androidWifiRequired: false,
+        androidDeviceIdleRequired: false,
+      ),
+    )
+        .then((customModel) {
+      // Download complete. Depending on your app, you could enable the ML
+      // feature, or switch from the local model to the remote model, etc.
+
+      // The CustomModel object contains the local path of the model file,
+      // which you can use to instantiate a TensorFlow Lite interpreter.
+      final localModelPath = customModel.file;
+
+      // Instantiate a TensorFlow Lite interpreter
+      interpreter = Interpreter.fromFile(localModelPath);
+    });
+  }
 }
+
+

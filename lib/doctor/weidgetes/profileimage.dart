@@ -10,14 +10,9 @@ class profileimage extends StatelessWidget {
     return Padding(
       padding: const EdgeInsets.all(8),
       child: CircleAvatar(
-        radius: 40,
-        backgroundColor: Colors.grey,
-        child: Icon(
-          Icons.person,
-          color: Colors.white,
-          size: 60,
-        ),
-      ),
+          radius: 40,
+          backgroundColor: Colors.grey,
+          child: Image.asset('assets/images/logo.jpeg')),
     );
   }
 }

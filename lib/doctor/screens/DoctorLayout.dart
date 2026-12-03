@@ -1,21 +1,22 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pregancy/core/globalData.dart';
-import '../../storage/storage_repo_impl.dart';
+import 'package:pregancy/shared_screen/cache_helper.dart';
 import '../constants.dart';
 import '../cubit/navgation_cubit/navgation_cubit/navgation_cubit.dart';
 import '../../shared_screen/loginScreen.dart';
-import '../weidgetes/bottom_navigation_bar.dart';
 
-class homepage extends StatefulWidget {
+class DoctorLayout extends StatefulWidget {
   static String homeid = 'homedoctor';
 
+  const DoctorLayout({super.key});
+
   @override
-  State<homepage> createState() => _homepageState();
+  State<DoctorLayout> createState() => _DoctorLayoutState();
 }
 
-class _homepageState extends State<homepage> {
+class _DoctorLayoutState extends State<DoctorLayout> {
   getUser() {
     var user = FirebaseAuth.instance.currentUser;
     print(user?.email);
@@ -26,11 +27,14 @@ class _homepageState extends State<homepage> {
     await auth.signOut();
     Navigator.of(context)
         .pushNamedAndRemoveUntil(Login.logid, (route) => false);
+    CacheHelper.removeData(key: 'Userrole');
   }
 
   @override
   Widget build(BuildContext context) {
-    return BlocConsumer<NavgationCubitDoctor, NavgationDoctorState>(
+    return BlocProvider(
+  create: (context) => NavgationCubitDoctor(),
+  child: BlocConsumer<NavgationCubitDoctor, NavgationDoctorState>(
       listener: (context, state) {
         // TODO: implement listener
       },
@@ -40,19 +44,35 @@ class _homepageState extends State<homepage> {
               automaticallyImplyLeading: false,
               actions: [
                 IconButton(
-                    icon: Icon(Icons.logout),
+                    icon: const Icon(Icons.logout),
                     onPressed: () async {
-                      await FirebaseAuth.instance.signOut();
-                      StorageRepoImpl().deleteAll();
-                      globalData.userData = null;
-                      Navigator.pushReplacement(context,
-                          MaterialPageRoute(builder: (context) => Login()));
-                    })
+                      // await FirebaseAuth.instance.signOut();
+                      CacheHelper.removeData(key: 'Userrole');
+                      Navigator.of(context)
+                          .pushNamedAndRemoveUntil(Login.logid, (route) => false);
+
+                    }),
+                IconButton(
+                    onPressed: () {
+                      if (context.locale.languageCode == 'ar') {
+                        context.setLocale(const Locale('en'));
+                      } else {
+                        context.setLocale(const Locale('ar'));
+                      }
+                      BlocProvider.of<NavgationCubitDoctor>(context)
+                          .changeStateDoctotr();
+                      Navigator.pushReplacement(
+                          context,
+                          MaterialPageRoute(
+                            builder: (context) => const DoctorLayout(),
+                          ));
+                    },
+                    icon: const Icon(Icons.language))
               ],
               backgroundColor: kprimarycolor,
               title: Text(
                 ' ${BlocProvider.of<NavgationCubitDoctor>(context).apppartitle[BlocProvider.of<NavgationCubitDoctor>(context).currentindex]}',
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
             body: BlocProvider.of<NavgationCubitDoctor>(context).Screens[
@@ -67,6 +87,7 @@ class _homepageState extends State<homepage> {
               },
             ));
       },
-    );
+    ),
+);
   }
 }

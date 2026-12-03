@@ -16,7 +16,7 @@ class _appNavigationState extends State<appNavigation> {
         children: [
           TextButton(onPressed: (){
             //Navigator.push(context, MaterialPageRoute(builder:(context) => ));
-          }, child: Text('Patient'))
+          }, child: const Text('Patient'))
         ],
       ),
     );

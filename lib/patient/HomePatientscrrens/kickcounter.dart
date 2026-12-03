@@ -1,7 +1,7 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pregancy/generated/l10n.dart';
+
 import 'package:pregancy/patient/cubit/kickcounter_cubit/kickcouter_state.dart';
 import 'package:pregancy/patient/weidgetes/kickcountdata.dart';
 
@@ -14,6 +14,9 @@ class kickcounter extends StatelessWidget {
   int? kickpoints;
   DateTime kicktime = DateTime.now();
 
+  kickcounter({super.key});
+
+  @override
   Widget build(BuildContext context) {
     return BlocConsumer<kickcouter, kickcounterstate>(
       listener: (context, state) {
@@ -23,8 +26,8 @@ class kickcounter extends StatelessWidget {
         return Scaffold(
           appBar: AppBar(
             backgroundColor: kprimarycolor,
-            title: Text(
-              AppLocalizations.of(context).kickounter,
+            title:  Text(
+              'kickcounter'.tr(),
               style: const TextStyle(
                   fontWeight: FontWeight.bold, color: Colors.white),
             ),
@@ -33,7 +36,7 @@ class kickcounter extends StatelessWidget {
             Center(
               child: Text(
                 '${BlocProvider.of<kickcouter>(context).kickcounters}',
-                style: TextStyle(color: kprimarycolor, fontSize: 100),
+                style: const TextStyle(color: kprimarycolor, fontSize: 100),
               ),
             ),
             Row(
@@ -48,8 +51,8 @@ class kickcounter extends StatelessWidget {
                     BlocProvider.of<kickcouter>(context).showkicks();
                     BlocProvider.of<kickcouter>(context).increment(points: 1);
                   },
-                  child: Text(
-                    'Kick',
+                  child:  Text(
+                    "kick".tr(),
                     style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold),
                   ),
@@ -63,9 +66,9 @@ class kickcounter extends StatelessWidget {
                     BlocProvider.of<kickcouter>(context).addkick(
                         kickcount: kickpoints.toString(), kicktime: kicktime);
                   },
-                  child: Text(
-                    'End',
-                    style: TextStyle(
+                  child:  Text(
+                    'end'.tr(),
+                    style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold),
                   ),
                 ),
@@ -77,27 +80,26 @@ class kickcounter extends StatelessWidget {
                   onPressed: () {
                     BlocProvider.of<kickcouter>(context).showkicks();
                     BlocProvider.of<kickcouter>(context).reset();
-                    ;
                   },
-                  child: Text(
-                    'Reset',
-                    style: TextStyle(
+                  child:  Text(
+                    'reset'.tr(),
+                    style: const TextStyle(
                         color: Colors.white, fontWeight: FontWeight.bold),
                   ),
                 ),
               ],
             ),
-            SizedBox(
+            const SizedBox(
               height: 30,
             ),
             BlocBuilder<kickcouter, kickcounterstate>(
               builder: (context, state) {
                 if (state is kickcountsubmitted) {
                   if (state.kickcountlist!.isEmpty) {
-                    return Center(
+                    return  Center(
                         child: Text(
-                      'No Kicks added , yet',
-                      style: TextStyle(color: Colors.black),
+                      'nokicksaddedyet'.tr(),
+                      style: const TextStyle(color: Colors.black),
                     ));
                   }
                   return Expanded(

@@ -1,38 +1,22 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
-import 'package:sizer/sizer.dart';
+import 'package:pregancy/shared_screen/widghts/changeprofile.dart';
 
-import '../../patient/weidgetes/langdropdown.dart';
 import '../weidgetes/aboutapp.dart';
-import '../weidgetes/changelangugeprofile.dart';
-import '../weidgetes/changeprofile.dart';
+
 
 import '../weidgetes/profileimage.dart';
 
-import 'change_profile_screen.dart';
 
-class profile extends StatefulWidget {
+
+class profileDoctor extends StatelessWidget {
   static String profileid = 'profile';
 
-  @override
-  State<profile> createState() => _profileState();
-}
+  const profileDoctor({super.key});
 
-class _profileState extends State<profile> {
   //final CollectionReference drappointmentssref = FirebaseFirestore.instance.collection("dr");
-  // addDrAppointments(context) async {
-  //
-  //
-  //
-  //   await drappointmentssref .add({
-  //     "saturday from":  dateTime,"saturday to":  dateTimes,
-  //     "userid": FirebaseAuth.instance.currentUser?.uid
-  //   });}
-  // bool lagdropdownvisibility = false;
-
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
+    return  const Scaffold(
       body: Column(
         children: [
           Row(
@@ -41,7 +25,7 @@ class _profileState extends State<profile> {
               profileimage(),
             ],
           ),
-          changeprofileDoctor(),
+          changeprofile(),
           Divider(
             color: Colors.grey,
             thickness: 1,

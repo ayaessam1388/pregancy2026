@@ -3,14 +3,16 @@ import 'package:flutter/material.dart';
 import '../constants.dart';
 
 class Botoomvagationbar extends StatelessWidget {
+  const Botoomvagationbar({super.key});
+
   @override
   Widget build(BuildContext context) {
     return BottomNavigationBar(
       type: BottomNavigationBarType.fixed,
-      selectedLabelStyle: TextStyle(color: Colors.yellow),
+      selectedLabelStyle: const TextStyle(color: Colors.yellow),
       unselectedItemColor: Colors.black,
-      unselectedLabelStyle: TextStyle(color: Colors.black),
-      items: <BottomNavigationBarItem>[
+      unselectedLabelStyle: const TextStyle(color: Colors.black),
+      items: const <BottomNavigationBarItem>[
         BottomNavigationBarItem(
             label: 'Home', icon: Icon(Icons.home, color: kprimarycolor)),
         BottomNavigationBarItem(

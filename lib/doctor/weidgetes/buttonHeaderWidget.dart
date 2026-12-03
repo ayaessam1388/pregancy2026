@@ -14,12 +14,12 @@ class ButtonHeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => HeaderWidget(
-    title: title,
-    child: ButtonWidget(
-      text: text,
-      onClicked: onClicked,
-    ),
-  );
+        title: title,
+        child: ButtonWidget(
+          text: text,
+          onClicked: onClicked,
+        ),
+      );
 }
 
 class ButtonWidget extends StatelessWidget {
@@ -27,25 +27,25 @@ class ButtonWidget extends StatelessWidget {
   final VoidCallback onClicked;
 
   const ButtonWidget({
-     Key? key,
+    Key? key,
     required this.text,
     required this.onClicked,
   }) : super(key: key);
 
   @override
   Widget build(BuildContext context) => ElevatedButton(
-    style: ElevatedButton.styleFrom(
-      minimumSize: Size.fromHeight(40),
-      primary: Colors.white,
-    ),
-    child: FittedBox(
-      child: Text(
-        text,
-        style: TextStyle(fontSize: 20, color: Colors.black),
-      ),
-    ),
-    onPressed: onClicked,
-  );
+        style: ElevatedButton.styleFrom(
+          minimumSize: const Size.fromHeight(40),
+          backgroundColor: Colors.white,
+        ),
+        onPressed: onClicked,
+        child: FittedBox(
+          child: Text(
+            text,
+            style: const TextStyle(fontSize: 20, color: Colors.black),
+          ),
+        ),
+      );
 }
 
 class HeaderWidget extends StatelessWidget {
@@ -60,18 +60,18 @@ class HeaderWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(
-    crossAxisAlignment: CrossAxisAlignment.start,
-    children: [
-      Text(
-        title,
-        style: TextStyle(
-          color: Colors.white,
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-        ),
-      ),
-      const SizedBox(height: 8),
-      child,
-    ],
-  );
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            title,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
+          const SizedBox(height: 8),
+          child,
+        ],
+      );
 }

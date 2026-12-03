@@ -1,11 +1,12 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:pregancydoctor/cubit/calender_cubit/calender_cubit.dart';
+import 'package:pregancy/doctor/cubit/calenderdoctor_cubit/calenderdoctor_cubit.dart';
 
 import 'package:table_calendar/table_calendar.dart';
 
+import '../../doctor/weidgetes/addeventtextfield.dart';
 import '../constants.dart';
-import '../weidgetes/addeventtextfield.dart';
 
 class calendar extends StatefulWidget {
   // static String calendarid = 'calender';
@@ -24,13 +25,17 @@ class _calendarState extends State<calendar> {
   final titleController = TextEditingController();
   final descpController = TextEditingController();
 
-  CalendarFormat _calendarFormat = CalendarFormat.month;
+  final CalendarFormat _calendarFormat = CalendarFormat.month;
 
   late Map<DateTime, List<MyEvents>> mySelectedEvents;
+  //late Map<String, List<dynamic>> x;
 
   @override
   void initState() {
+    // BlocProvider.of<CalenderdoctorCubit>(context)
+    //     .showevents(eventdate: _focusedCalendarDate);
     selectedCalendarDate = _focusedCalendarDate;
+
     mySelectedEvents = {};
     super.initState();
   }
@@ -48,6 +53,8 @@ class _calendarState extends State<calendar> {
 
   @override
   Widget build(BuildContext context) {
+    // BlocProvider.of<CalenderCubit>(context)
+    //     .showevents(eventdate: selectedCalendarDate!);
     return Scaffold(
       body: SingleChildScrollView(
         child: Column(
@@ -55,7 +62,7 @@ class _calendarState extends State<calendar> {
             Card(
               margin: const EdgeInsets.all(8.0),
               elevation: 5.0,
-              shape: RoundedRectangleBorder(
+              shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(
                   Radius.circular(10),
                 ),
@@ -152,31 +159,55 @@ class _calendarState extends State<calendar> {
                     setState(() {
                       selectedCalendarDate = selectedDay;
                       _focusedCalendarDate = focusedDay;
+                      BlocProvider.of<CalenderdoctorCubit>(context)
+                          .showevents(eventdate: selectedCalendarDate!);
                     });
                   }
                 },
               ),
             ),
-            ..._listOfDayEvents(selectedCalendarDate!).map(
-              (myEvents) => ListTile(
-                leading: const Icon(
-                  Icons.done,
-                  color: kprimarycolor,
-                ),
-                title: Padding(
-                  padding: const EdgeInsets.only(bottom: 8.0),
-                  child: Text('Event Title:   ${myEvents.eventTitle}'),
-                ),
-                subtitle: Text('Description:   ${myEvents.eventDescp}'),
-              ),
-            ),
+
+            BlocBuilder<CalenderdoctorCubit, CalenderdoctorState>(
+                builder: (context, state) {
+              if (state is Calendersubitted) {
+                return ListTile(
+                  leading: const Icon(
+                    Icons.done,
+                    color: kprimarycolor,
+                  ),
+                  title: Padding(
+                    padding: const EdgeInsets.only(bottom: 8.0),
+                    child:
+                    Text('${'eventtitle'.tr()} ${state.eventlist!.eventTitle}'),
+                  ),
+                  subtitle:
+                  Text('${'eventDescription '.tr()} ${state.eventlist!.eventDescp}'),
+                );
+              } else {
+                return Container();
+              }
+            })
+
+            // ..._listOfDayEvents(selectedCalendarDate!).map(
+            //   (myEvents) => ListTile(
+            //     leading: const Icon(
+            //       Icons.done,
+            //       color: kprimarycolor,
+            //     ),
+            //     title: Padding(
+            //       padding: const EdgeInsets.only(bottom: 8.0),
+            //       child: Text('Event Title:   ${myEvents.eventTitle}'),
+            //     ),
+            //     subtitle: Text('Description:   ${myEvents.eventDescp}'),
+            //   ),
+            // ),
           ],
         ),
       ),
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: kprimarycolor,
         onPressed: () => _showAddEventDialog(),
-        label: const Text('Add Event'),
+        label:  Text('addevent'.tr()),
       ),
     );
   }
@@ -185,29 +216,29 @@ class _calendarState extends State<calendar> {
     await showDialog(
         context: context,
         builder: (context) => AlertDialog(
-              title: const Text(
-                'New Event',
-                style: TextStyle(color: kprimarycolor),
+              title:  Text(
+                'NewEvent'.tr(),
+                style: const TextStyle(color: kprimarycolor),
               ),
               content: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   addeventTextField(
-                      controller: titleController, hint: 'Enter Title'),
+                      controller: titleController, hint: 'entertitle'.tr()),
                   const SizedBox(
                     height: 20.0,
                   ),
                   addeventTextField(
-                      controller: descpController, hint: 'Enter Description'),
+                      controller: descpController, hint: 'enterDescription'.tr()),
                 ],
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text(
-                    'Cancel',
-                    style: TextStyle(color: kprimarycolor),
+                  child:  Text(
+                    'cancel'.tr(),
+                    style: const TextStyle(color: kprimarycolor),
                   ),
                 ),
                 TextButton(
@@ -215,29 +246,30 @@ class _calendarState extends State<calendar> {
                     if (titleController.text.isEmpty &&
                         descpController.text.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please enter title & description'),
-                          duration: Duration(seconds: 3),
+                         SnackBar(
+                          content: Text('Pleaseentertitledescription'.tr()),
+                          duration: const Duration(seconds: 3),
                         ),
                       );
                       //Navigator.pop(context);
                       return;
                     } else {
                       setState(() {
-                        BlocProvider.of<CalenderCubit>(context).addevent(
+                        BlocProvider.of<CalenderdoctorCubit>(context).addevent(
+                            eventdate: selectedCalendarDate!,
                             eventTitle: titleController.text,
                             eventDescp: descpController.text);
-                        if (mySelectedEvents[selectedCalendarDate] != null) {
-                          mySelectedEvents[selectedCalendarDate]?.add(MyEvents(
-                              eventTitle: titleController.text,
-                              eventDescp: descpController.text));
-                        } else {
-                          mySelectedEvents[selectedCalendarDate!] = [
-                            MyEvents(
-                                eventTitle: titleController.text,
-                                eventDescp: descpController.text)
-                          ];
-                        }
+                        // if (mySelectedEvents[selectedCalendarDate] != null) {
+                        //   mySelectedEvents[selectedCalendarDate]?.add(MyEvents(
+                        //       eventTitle: titleController.text,
+                        //       eventDescp: descpController.text));
+                        // } else {
+                        //   mySelectedEvents[selectedCalendarDate!] = [
+                        //     MyEvents(
+                        //         eventTitle: titleController.text,
+                        //         eventDescp: descpController.text)
+                        //   ];
+                        // }
                       });
 
                       titleController.clear();
@@ -247,9 +279,9 @@ class _calendarState extends State<calendar> {
                       return;
                     }
                   },
-                  child: const Text(
-                    'Add',
-                    style: TextStyle(color: kprimarycolor),
+                  child:  Text(
+                    'Add'.tr(),
+                    style: const TextStyle(color: kprimarycolor),
                   ),
                 ),
               ],
@@ -258,11 +290,20 @@ class _calendarState extends State<calendar> {
 }
 
 class MyEvents {
-  final String eventTitle;
-  final String eventDescp;
+  String? eventTitle;
+  String? eventDescp;
 
-  MyEvents({required this.eventTitle, required this.eventDescp});
+  DateTime? eventdate;
 
-  @override
-  String toString() => eventTitle;
+  MyEvents(
+      {required this.eventTitle,
+      required this.eventDescp,
+      required this.eventdate});
+  MyEvents.fromjson(Map<String, dynamic> json) {
+    eventDescp = json['eventDescp'];
+    eventTitle = json['eventTitle'];
+  }
+
+  // @override
+  // String toString() => eventTitle;
 }

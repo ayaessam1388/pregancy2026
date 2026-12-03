@@ -116,64 +116,62 @@
 //     );
 //   }
 // }
-import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pregancy/patient/cubit/ProfilePatient/patientprofile_cubit.dart';
+import 'package:pregancy/shared_screen/widghts/changeprofile.dart';
 
-import 'package:sizer/sizer.dart';
 
-import '../../doctor/weidgetes/changeprofile.dart';
-import '../../doctor/weidgetes/langdropdown.dart';
-import '../../doctor/weidgetes/lastperiodprofile.dart';
+
 import '../../doctor/weidgetes/profileimage.dart';
 import '../weidgetes/aboutapp.dart';
-import '../weidgetes/changelangugeprofile.dart';
-import '../weidgetes/periodofpregnacy.dart';
-import 'package:pregancy/core/globalData.dart';
 
-class profile extends StatelessWidget {
+class profilepatient extends StatelessWidget {
   static String profileid = 'profile';
+
+  const profilepatient({super.key});
 
   // bool lagdropdownvisibility = false;
   @override
   Widget build(BuildContext context) {
-    BlocProvider.of<PatientprofileCubit>(context).GetDeliveryDate();
-    return Scaffold(
-        body:   BlocConsumer<PatientprofileCubit, PatientprofileState>(
-          listener: (BuildContext context, PatientprofileState state) {
-            if(state is GetDeliveytimeLoading){
-               Center(child: CircularProgressIndicator());
-            }
-
-          },
-          builder: (context, state) {
-            return Column(
-              children: [
-                const Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    profileimage(),
-                  ],
-                ),
-                Text(BlocProvider
-                    .of<PatientprofileCubit>(context)
-                    .birthTime ?? '',
-                    style: const TextStyle(color: Colors.red)),
-                const changeprofileDoctor(),
-                const Divider(
-                  color: Colors.grey,
-                  thickness: 1,
-                ),
-                const aboutapp(),
-                const Divider(
-                  color: Colors.grey,
-                  thickness: 1,
-                ),
-              ],
-            );
-          },
-        ));
+    // BlocProvider.of<PatientprofileCubit>(context).GetDeliveryDate();
+    return BlocProvider(
+      create: (context) => PatientprofileCubit()..GetDeliveryDate,
+      child: Scaffold(
+          body: BlocConsumer<PatientprofileCubit, PatientprofileState>(
+            listener: (BuildContext context, PatientprofileState state) {
+              if (state is GetDeliveytimeLoading) {
+                const Center(child: CircularProgressIndicator());
+              }
+            },
+            builder: (context, state) {
+              return Column(
+                children: [
+                  const Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      profileimage(),
+                    ],
+                  ),
+                  Text(BlocProvider
+                      .of<PatientprofileCubit>(context)
+                      .birthTime ?? '',
+                      style: const TextStyle(color: Colors.red)),
+                  const changeprofile(),
+                  const Divider(
+                    color: Colors.grey,
+                    thickness: 1,
+                  ),
+                  const aboutapp(),
+                  const Divider(
+                    color: Colors.grey,
+                    thickness: 1,
+                  ),
+                ],
+              );
+            },
+          )),
+    );
   }
 }
 

@@ -4,9 +4,9 @@ showLoading(context) {
   return showDialog(
       context: context,
       builder: (context) {
-        return AlertDialog(
+        return const AlertDialog(
           title: Text("Please Wait"),
-          content: Container(
+          content: SizedBox(
               height: 50, child: Center(child: CircularProgressIndicator())),
         );
       });

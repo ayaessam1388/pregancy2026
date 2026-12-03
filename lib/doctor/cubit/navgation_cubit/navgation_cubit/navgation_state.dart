@@ -1,6 +1,7 @@
 part of 'navgation_cubit.dart';
 
 @immutable
-abstract class NavgationState {}
+abstract class NavgationDoctorState {}
 
-class NavgationInitial extends NavgationState {}
+class NavgationInitial extends NavgationDoctorState {}
+class DoctorlangInitial extends NavgationDoctorState {}

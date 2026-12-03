@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 class textFeild extends StatelessWidget {
-   textFeild({this.hintText}) ;
+   textFeild({super.key, this.hintText}) ;
 String? hintText;
 //final List<Icon>iconsImage=[
   //Icon(Icons.email),
@@ -19,10 +19,10 @@ String? hintText;
 
 
           filled:true,
-          fillColor: Color(0xFFD9D9D9
+          fillColor: const Color(0xFFD9D9D9
           ),
           hintText: hintText,
-          hintStyle: TextStyle(
+          hintStyle: const TextStyle(
             fontFamily: 'Lemon',
             color: Color(0xFFE57A7A
 
@@ -30,11 +30,11 @@ String? hintText;
           ),
           enabledBorder: OutlineInputBorder(
             borderRadius: BorderRadius.circular(10),
-              borderSide: BorderSide(
+              borderSide: const BorderSide(
                   color: Colors.white
               )
           ),
-          border: OutlineInputBorder(
+          border: const OutlineInputBorder(
               borderSide: BorderSide(
                   color: Colors.pinkAccent
               )

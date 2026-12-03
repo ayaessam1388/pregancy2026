@@ -1,11 +1,15 @@
 // old version usless mtgrbesh t7oteha fe  form tani
 import 'package:flutter/material.dart';
-import 'package:pregancydoctor/constants.dart';
-import 'package:pregancydoctor/weidgetes/Dropdownbutton.dart';
-import 'package:pregancydoctor/weidgetes/custom_text_field.dart';
+
+import '../../patient/weidgetes/custom_text_field.dart';
+import '../constants.dart';
+import 'Dropdownbutton.dart';
+
 
 // ignore: camel_case_types
 class pregancyformdropdownfield extends StatefulWidget {
+  const pregancyformdropdownfield({super.key});
+
   @override
   State<pregancyformdropdownfield> createState() =>
       _pregancyformdropdownfieldState();
@@ -44,7 +48,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Head&neck',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -54,10 +58,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -74,7 +79,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Breasts&Nipples',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -84,10 +89,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -104,7 +110,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Chest',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -114,10 +120,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -134,7 +141,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Teeth&Gums',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -144,10 +151,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -164,7 +172,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Heart',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -174,10 +182,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -194,7 +203,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Abdomen',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -204,10 +213,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -224,7 +234,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Backbone',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -234,10 +244,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -254,7 +265,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Varicosities&Extremities',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Visibility(
@@ -264,10 +275,11 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
                 if (value!.isEmpty) {
                   return 'field required';
                 }
+                return null;
               },
               hinttext: 'Specifiy Abnormal',
             )),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
         Dropdownbuttonformfield(
@@ -284,7 +296,7 @@ class _pregancyformdropdownfieldState extends State<pregancyformdropdownfield> {
           },
           text: 'Edema',
         ),
-        SizedBox(
+        const SizedBox(
           height: 15,
         ),
       ],

@@ -1,43 +1,23 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
-import 'package:firebase_auth/firebase_auth.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:pregancydoctor/constants.dart';
-import 'package:pregancydoctor/core/core.dart';
+import 'package:pregancy/doctor/screens/DoctorLayout.dart';
+
+import 'package:pregancy/shared_screen/cache_helper.dart';
+import '../../patient/constants.dart';
+import '../core/core.dart';
 
 class doctor_appointments extends StatefulWidget {
   const doctor_appointments({Key? key}) : super(key: key);
   static String appointmentsidd = 'appointment';
-
   @override
   State<doctor_appointments> createState() => _doctor_appointmentsState();
 }
 
 class _doctor_appointmentsState extends State<doctor_appointments> {
-  Timestamp created_At=Timestamp.now();
-  final CollectionReference drappointmentssref = FirebaseFirestore.instance.collection("appointments");
-
-  addDrAppointments(context) async {
-
-    await drappointmentssref .add({
-      'created_at':created_At,
-      "saturday from":  DateTime.now().copyWith(hour: Time.hour ,minute: Time.minute).toString(),
-      "saturday to":DateTime.now().copyWith(hour: Times.hour ,minute: Times.minute).toString(),
-      " sunday from":DateTime.now().copyWith(hour: Timess.hour ,minute: Timess.minute).toString(),
-          "saturday to":DateTime.now().copyWith(hour: Timesss.hour ,minute: Timesss.minute).toString(),
-          " monday from":DateTime.now().copyWith(hour: Timessss.hour ,minute: Timessss.minute).toString(),
-          "  monday to":DateTime.now().copyWith(hour: Timesssss.hour ,minute: Timesssss.minute).toString(),
-          "thuesday from":DateTime.now().copyWith(hour: Timessssss.hour ,minute: Timessssss.minute).toString(),
-          " tuesday to":DateTime.now().copyWith(hour: Timesssssss.hour ,minute: Timesssssss.minute).toString(),
-          "wednesday from":DateTime.now().copyWith(hour: Timessssssss.hour ,minute: Timessssssss.minute).toString(),
-          "wednseday to":DateTime.now().copyWith(hour: Timesssssssss.hour ,minute: Timesssssssss.minute).toString(),
-          "thursday from":DateTime.now().copyWith(hour: Timessssssssss.hour ,minute: Timessssssssss.minute).toString(),
-          "thursday to":DateTime.now().copyWith(hour: Timesssssssssss.hour ,minute: Timesssssssssss.minute).toString(),
-          "friday from":DateTime.now().copyWith(hour: Timessssssssssss.hour ,minute: Timessssssssssss.minute).toString(),
-          "friday to":DateTime.now().copyWith(hour: Timesssssssssssss.hour ,minute: Timesssssssssssss.minute).toString(),
-      "userid": FirebaseAuth.instance.currentUser?.uid
-    });
-  }
-
+  final DocumentReference drappointmentssref = FirebaseFirestore.instance
+      .collection("users")
+      .doc(CacheHelper.getData(key: 'uId'));
   TimeOfDay Time = TimeOfDay.now();
   TimeOfDay Times = TimeOfDay.now();
   TimeOfDay Timess = TimeOfDay.now();
@@ -56,40 +36,65 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
   Future<TimeOfDay?> pickTime() => showTimePicker(
       context: context,
       initialTime: TimeOfDay(hour: Time.hour, minute: Time.minute));
+  bool firstPress = true;
+
+  @override
+  void initState() {
+    super.initState();
+    try {
+      drappointmentssref.get().then((value) {
+        DateTime t = DateTime.parse((value.data() as Map)["saturday from"]);
+        Time = TimeOfDay(hour: t.hour, minute: t.minute);
+        DateTime tt = DateTime.parse((value.data() as Map)["saturday to"]);
+        Times = TimeOfDay(hour: tt.hour, minute: tt.minute);
+        DateTime ttt = DateTime.parse((value.data() as Map)["sunday from"]);
+        Timess = TimeOfDay(hour: ttt.hour, minute: ttt.minute);
+        DateTime tttt = DateTime.parse((value.data() as Map)["sunday to"]);
+        Timesss = TimeOfDay(hour: tttt.hour, minute: tttt.minute);
+        DateTime ttttt = DateTime.parse((value.data() as Map)["monday from"]);
+        Timessss = TimeOfDay(hour: ttttt.hour, minute: ttttt.minute);
+        DateTime tttttt = DateTime.parse((value.data() as Map)["monday to"]);
+        Timesssss = TimeOfDay(hour: tttttt.hour, minute: tttttt.minute);
+        DateTime ttttttt =
+            DateTime.parse((value.data() as Map)["tuesday from"]);
+        Timessssss = TimeOfDay(hour: ttttttt.hour, minute: ttttttt.minute);
+        DateTime tttttttt = DateTime.parse((value.data() as Map)["tuesday to"]);
+        Timesssssss = TimeOfDay(hour: tttttttt.hour, minute: tttttttt.minute);
+        DateTime ttttttttt =
+            DateTime.parse((value.data() as Map)["wednesday from"]);
+        Timessssssss =
+            TimeOfDay(hour: ttttttttt.hour, minute: ttttttttt.minute);
+        DateTime tttttttttt =
+            DateTime.parse((value.data() as Map)["wednesday to"]);
+        Timesssssssss =
+            TimeOfDay(hour: tttttttttt.hour, minute: tttttttttt.minute);
+        DateTime ttttttttttt =
+            DateTime.parse((value.data() as Map)["thursday from"]);
+        Timessssssssss =
+            TimeOfDay(hour: ttttttttttt.hour, minute: ttttttttttt.minute);
+        DateTime tttttttttttt =
+            DateTime.parse((value.data() as Map)["thursday to"]);
+        Timesssssssssss =
+            TimeOfDay(hour: tttttttttttt.hour, minute: tttttttttttt.minute);
+        DateTime ttttttttttttt =
+            DateTime.parse((value.data() as Map)["friday from"]);
+        Timessssssssssss =
+            TimeOfDay(hour: ttttttttttttt.hour, minute: ttttttttttttt.minute);
+        DateTime tttttttttttttt =
+            DateTime.parse((value.data() as Map)["friday to"]);
+        Timesssssssssssss =
+            TimeOfDay(hour: tttttttttttttt.hour, minute: tttttttttttttt.minute);
+        setState(() {});
+      });
+    } catch (e) {}
+  }
+
   @override
   Widget build(BuildContext context) {
-    print(DateTime.march);
-    // var hour = Time.hour.toString().padLeft(2, '0');
-    // var minute = Time.minute.toString().padLeft(2, '0');
-    // var hours = Times.hour.toString().padLeft(2, '0');
-    // var minutes = Times.minute.toString().padLeft(2, '0');
-    // var hourss = Timess.hour.toString().padLeft(2, '0');
-    // var minutess = Timess.minute.toString().padLeft(2, '0');
-    // var hoursss = Timesss.hour.toString().padLeft(2, '0');
-    // var minutesss = Timesss.minute.toString().padLeft(2, '0');
-    // var hourssss = Timessss.hour.toString().padLeft(2, '0');
-    // var minutessss = Timessss.minute.toString().padLeft(2, '0');
-    // var hoursssss = Timesssss.hour.toString().padLeft(2, '0');
-    // var minutesssss = Timesssss.minute.toString().padLeft(2, '0');
-    // var hourssssss = Timessssss.hour.toString().padLeft(2, '0');
-    // var minutessssss = Timessssss.minute.toString().padLeft(2, '0');
-    // var hoursssssss = Timesssssss.hour.toString().padLeft(2, '0');
-    // var minutesssssss = Timesssssss.minute.toString().padLeft(2, '0');
-    // var hourssssssss = Timessssssss.hour.toString().padLeft(2, '0');
-    // var minutessssssss = Timessssssss.minute.toString().padLeft(2, '0');
-    // var hoursssssssss = Timesssssssss.hour.toString().padLeft(2, '0');
-    // var minutesssssssss = Timesssssssss.minute.toString().padLeft(2, '0');
-    // var hourssssssssss = Timessssss.hour.toString().padLeft(2, '0');
-    // var minutessssssssss = Timessssss.minute.toString().padLeft(2, '0');
-    // var hoursssssssssss = Timesssssss.hour.toString().padLeft(2, '0');
-    // var minutesssssssssss = Timesssssss.minute.toString().padLeft(2, '0');
-    // var hourssssssssssss = Timessssssss.hour.toString().padLeft(2, '0');
-    // var minutessssssssssss = Timessssssss.minute.toString().padLeft(2, '0');
-    // var hoursssssssssssss = Timesssssssss.hour.toString().padLeft(2, '0');
-    // var minutesssssssssssss = Timesssssssss.minute.toString().padLeft(2, '0');
+    // print(DateTime.march);
     return Scaffold(
       appBar: AppBar(
-        title: Text('appointments'),
+        title: Text('appoitments'.tr()),
         backgroundColor: kprimarycolor,
       ),
       body: SingleChildScrollView(
@@ -97,16 +102,16 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
           padding: const EdgeInsets.all(20.0),
           child: Column(
             children: [
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 40,
                 child: Row(
                   children: [
                     Text(
-                      'Saturday',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      'saturday'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 50,
                     ),
                     ElevatedButton(
@@ -115,23 +120,23 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                         if (time == null) return;
                         setState(() {
                           Time = time;
-
                         });
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Time.hour ,minute: Time.minute).toString() )
-
-                      ),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(hour: Time.hour, minute: Time.minute)
+                          .toString())),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 5,
                     ),
                     Text(
-                      'to',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      'to'.tr(),
+                      style:
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     ElevatedButton(
@@ -144,22 +149,25 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Times.hour ,minute: Times.minute).toString()),
-                    ),)
+                      child: Text(
+                        dateTimeFormat(DateTime.now()
+                            .copyWith(hour: Times.hour, minute: Times.minute)
+                            .toString()),
+                      ),
+                    )
                   ],
                 ),
-
               ),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 40,
                 child: Row(
                   children: [
                     Text(
-                      'Sunday',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      'sunday'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 60,
                     ),
                     ElevatedButton(
@@ -172,17 +180,21 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timess.hour ,minute: Timess.minute).toString()),
+                      child: Text(
+                        dateTimeFormat(DateTime.now()
+                            .copyWith(hour: Timess.hour, minute: Timess.minute)
+                            .toString()),
+                      ),
                     ),
-                    ),
-                    SizedBox(
+                    const SizedBox(
                       width: 5,
                     ),
                     Text(
-                      'to',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      'to'.tr(),
+                      style:
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     ElevatedButton(
@@ -195,23 +207,26 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timesss.hour ,minute: Timesss.minute).toString()),
-                    ),
+                      child: Text(
+                        dateTimeFormat(DateTime.now()
+                            .copyWith(
+                                hour: Timesss.hour, minute: Timesss.minute)
+                            .toString()),
+                      ),
                     )
                   ],
                 ),
-
               ),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 40,
                 child: Row(
                   children: [
                     Text(
-                      'Monday',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      'monday'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 55,
                     ),
                     ElevatedButton(
@@ -224,16 +239,20 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timessss.hour ,minute: Timessss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timessss.hour, minute: Timessss.minute)
+                          .toString())),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 5,
                     ),
                     Text(
-                      'to',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      'to'.tr(),
+                      style:
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     ElevatedButton(
@@ -246,22 +265,24 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timesssss.hour ,minute: Timesssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timesssss.hour, minute: Timesssss.minute)
+                          .toString())),
                     ),
                   ],
                 ),
-
               ),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 40,
                 child: Row(
                   children: [
                     Text(
-                      'Teusday',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      'tuesday'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 55,
                     ),
                     ElevatedButton(
@@ -274,16 +295,20 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timessssss.hour ,minute: Timessssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timessssss.hour, minute: Timessssss.minute)
+                          .toString())),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 5,
                     ),
                     Text(
-                      'to',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      'to'.tr(),
+                      style:
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     ElevatedButton(
@@ -296,44 +321,53 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timesssssss.hour ,minute: Timesssssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timesssssss.hour,
+                              minute: Timesssssss.minute)
+                          .toString())),
                     ),
                   ],
                 ),
-
               ),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 40,
                 child: Row(
                   children: [
                     Text(
-                      'Wednesday',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      'wednesday'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 35,
                     ),
                     ElevatedButton(
-                      onPressed: () async {
-                        var timessssssss = await pickTime();
-                        if (timessssssss == null) return;
-                        setState(() {
-                          Timessssssss = timessssssss;
-                        });
-                      },
-                      // child: Text(
-                      //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timessssssss.hour ,minute: Timessssssss.minute).toString()),)
-                    ),
-                    SizedBox(
+                        onPressed: () async {
+                          var timessssssss = await pickTime();
+                          if (timessssssss == null) return;
+                          setState(() {
+                            Timessssssss = timessssssss;
+                          });
+                        },
+                        // child: Text(
+                        //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
+                        child: Text(
+                          dateTimeFormat(DateTime.now()
+                              .copyWith(
+                                  hour: Timessssssss.hour,
+                                  minute: Timessssssss.minute)
+                              .toString()),
+                        )),
+                    const SizedBox(
                       width: 5,
                     ),
                     Text(
-                      'to',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      'to'.tr(),
+                      style:
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     ElevatedButton(
@@ -346,22 +380,25 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timesssssssss.hour ,minute: Timesssssssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timesssssssss.hour,
+                              minute: Timesssssssss.minute)
+                          .toString())),
                     ),
                   ],
                 ),
-
               ),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 40,
                 child: Row(
                   children: [
                     Text(
-                      'Thursday',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      'thursday'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 50,
                     ),
                     ElevatedButton(
@@ -373,16 +410,21 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                         });
                       },
                       // child: Text(
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timessssssssss.hour ,minute: Timessssssssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timessssssssss.hour,
+                              minute: Timessssssssss.minute)
+                          .toString())),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 5,
                     ),
                     Text(
-                      'to',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      'to'.tr(),
+                      style:
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     ElevatedButton(
@@ -395,22 +437,25 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timesssssssssss.hour ,minute: Timesssssssssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timesssssssssss.hour,
+                              minute: Timesssssssssss.minute)
+                          .toString())),
                     ),
                   ],
                 ),
-
               ),
-              Container(
+              SizedBox(
                 width: double.infinity,
                 height: 40,
                 child: Row(
                   children: [
                     Text(
-                      'Friday',
-                      style: TextStyle(fontWeight: FontWeight.bold),
+                      'friday'.tr(),
+                      style: const TextStyle(fontWeight: FontWeight.bold),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 70,
                     ),
                     ElevatedButton(
@@ -423,16 +468,21 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timessssssssssss.hour ,minute: Timessssssssssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timessssssssssss.hour,
+                              minute: Timessssssssssss.minute)
+                          .toString())),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 5,
                     ),
                     Text(
-                      'to',
-                      style: TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
+                      'to'.tr(),
+                      style:
+                          const TextStyle(fontWeight: FontWeight.bold, fontSize: 20),
                     ),
-                    SizedBox(
+                    const SizedBox(
                       width: 10,
                     ),
                     ElevatedButton(
@@ -445,28 +495,193 @@ class _doctor_appointmentsState extends State<doctor_appointments> {
                       },
                       // child: Text(
                       //     '${dateTime.year}/${dateTime.month}/${dateTime.day}${dateTime.day}/${dateTime.hour}'))
-                      child: Text(dateTimeFormat(DateTime.now().copyWith(hour: Timesssssssssssss.hour ,minute: Timesssssssssssss.minute).toString())),
+                      child: Text(dateTimeFormat(DateTime.now()
+                          .copyWith(
+                              hour: Timesssssssssssss.hour,
+                              minute: Timesssssssssssss.minute)
+                          .toString())),
                     ),
                   ],
                 ),
-
               ),
-              MaterialButton(
-                  child: Text('Submit'),
-                  textColor: Colors.white,
-                  color: Color(0xFFE57A7A),
-
-
-                  onPressed: (){
-                    addDrAppointments(context);
-                    //Navigator.push(context, MaterialPageRoute(builder: (context)=>doctor_appointments()));
-                  })
+              Container(
+                width: double.infinity,
+                height: 100,
+                alignment: AlignmentDirectional.center,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    MaterialButton(
+                        textColor: Colors.white,
+                        color: kprimarycolor,
+                        onPressed: () {
+                          showDialog(
+                              context: context,
+                              builder: (BuildContext context) {
+                                return const AlertDialog(
+                                  title: Text("Success"),
+                                  content: Text("Saved successfully"),
+                                );
+                              });
+                          updateDrAppointments(context);
+                          Future.delayed(const Duration(seconds: 2), () {
+                            Navigator.pushNamed(context, DoctorLayout.homeid);
+                          });
+                        },
+                        child: const Text('Submit')
+                        //Navigator.push(context, MaterialPageRoute(builder: (context)=>doctor_appointments()));
+                        ),
+                    const SizedBox(
+                      width: 20,
+                    ),
+                    // Opacity(
+                    //   opacity: firstPress? 1.0 : 0.2,
+                    //   child: MaterialButton(
+                    //       child: Text('Submit'),
+                    //       textColor: Colors.white,
+                    //       color: kprimarycolor,
+                    //       onPressed:(){
+                    //         if(firstPress){
+                    //           buttonFunction();
+                    //           addDrAppointments(context);
+                    //         }
+                    //         showDialog(
+                    //             context: context,
+                    //             builder: (BuildContext context) {
+                    //               return AlertDialog(
+                    //                 title: Text("Success"),
+                    //                 content: Text("Saved successfully"),
+                    //               );
+                    //             });
+                    //       }
+                    //
+                    //     // firstPress?(){
+                    //     //   setState(() =>
+                    //     //     firstPress=false);
+                    //     // }
+                    //
+                    //
+                    //     //addDrAppointments(context);
+                    //
+                    //
+                    //     //addDrAppointments(context);
+                    //
+                    //
+                    //     //Navigator.push(context, MaterialPageRoute(builder: (context)=>doctor_appointments()));
+                    //   ),
+                    // ),
+                  ],
+                ),
+              )
             ],
           ),
         ),
       ),
     );
   }
+
+  addDrAppointments(context) async {
+    await drappointmentssref.update({
+      "saturday from": DateTime.now()
+          .copyWith(hour: Time.hour, minute: Time.minute)
+          .toString(),
+      "saturday to": DateTime.now()
+          .copyWith(hour: Times.hour, minute: Times.minute)
+          .toString(),
+      "sunday from": DateTime.now()
+          .copyWith(hour: Timess.hour, minute: Timess.minute)
+          .toString(),
+      "sunday to": DateTime.now()
+          .copyWith(hour: Timesss.hour, minute: Timesss.minute)
+          .toString(),
+      "monday from": DateTime.now()
+          .copyWith(hour: Timessss.hour, minute: Timessss.minute)
+          .toString(),
+      "monday to": DateTime.now()
+          .copyWith(hour: Timesssss.hour, minute: Timesssss.minute)
+          .toString(),
+      "tuesday from": DateTime.now()
+          .copyWith(hour: Timessssss.hour, minute: Timessssss.minute)
+          .toString(),
+      "tuesday to": DateTime.now()
+          .copyWith(hour: Timesssssss.hour, minute: Timesssssss.minute)
+          .toString(),
+      "wednesday from": DateTime.now()
+          .copyWith(hour: Timessssssss.hour, minute: Timessssssss.minute)
+          .toString(),
+      "wednesday to": DateTime.now()
+          .copyWith(hour: Timesssssssss.hour, minute: Timesssssssss.minute)
+          .toString(),
+      "thursday from": DateTime.now()
+          .copyWith(hour: Timessssssssss.hour, minute: Timessssssssss.minute)
+          .toString(),
+      "thursday to": DateTime.now()
+          .copyWith(hour: Timesssssssssss.hour, minute: Timesssssssssss.minute)
+          .toString(),
+      "friday from": DateTime.now()
+          .copyWith(
+              hour: Timessssssssssss.hour, minute: Timessssssssssss.minute)
+          .toString(),
+      "friday to": DateTime.now()
+          .copyWith(
+              hour: Timesssssssssssss.hour, minute: Timesssssssssssss.minute)
+          .toString(),
+    });
+  }
+
+  updateDrAppointments(context) async {
+    await drappointmentssref.update({
+      "saturday from": DateTime.now()
+          .copyWith(hour: Time.hour, minute: Time.minute)
+          .toString(),
+      "saturday to": DateTime.now()
+          .copyWith(hour: Times.hour, minute: Times.minute)
+          .toString(),
+      "sunday from": DateTime.now()
+          .copyWith(hour: Timess.hour, minute: Timess.minute)
+          .toString(),
+      "sunday to": DateTime.now()
+          .copyWith(hour: Timesss.hour, minute: Timesss.minute)
+          .toString(),
+      "monday from": DateTime.now()
+          .copyWith(hour: Timessss.hour, minute: Timessss.minute)
+          .toString(),
+      "monday to": DateTime.now()
+          .copyWith(hour: Timesssss.hour, minute: Timesssss.minute)
+          .toString(),
+      "tuesday from": DateTime.now()
+          .copyWith(hour: Timessssss.hour, minute: Timessssss.minute)
+          .toString(),
+      "tuesday to": DateTime.now()
+          .copyWith(hour: Timesssssss.hour, minute: Timesssssss.minute)
+          .toString(),
+      "wednesday from": DateTime.now()
+          .copyWith(hour: Timessssssss.hour, minute: Timessssssss.minute)
+          .toString(),
+      "wednesday to": DateTime.now()
+          .copyWith(hour: Timesssssssss.hour, minute: Timesssssssss.minute)
+          .toString(),
+      "thursday from": DateTime.now()
+          .copyWith(hour: Timessssssssss.hour, minute: Timessssssssss.minute)
+          .toString(),
+      "thursday to": DateTime.now()
+          .copyWith(hour: Timesssssssssss.hour, minute: Timesssssssssss.minute)
+          .toString(),
+      "friday from": DateTime.now()
+          .copyWith(
+              hour: Timessssssssssss.hour, minute: Timessssssssssss.minute)
+          .toString(),
+      "friday to": DateTime.now()
+          .copyWith(
+              hour: Timesssssssssssss.hour, minute: Timesssssssssssss.minute)
+          .toString(),
+    });
+  }
+
+  void buttonFunction() {
+    setState(() {
+      firstPress = false;
+      print('clicked once');
+    });
+  }
 }
-
-

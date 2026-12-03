@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 
 class langdropdown extends StatelessWidget {
+  const langdropdown({super.key});
+
   @override
   Widget build(BuildContext context) {
     return DropdownButton<AppLanguage>(

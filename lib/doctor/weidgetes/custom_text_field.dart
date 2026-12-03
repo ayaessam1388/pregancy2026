@@ -2,21 +2,24 @@ import 'package:flutter/material.dart';
 
 class customtextformfield extends StatelessWidget {
   customtextformfield(
-      {this.hinttext,
+      {super.key, this.hinttext,
       this.onchanged,
       this.labeltext,
       this.fieldtype,
       this.controller,
-      required this.valuevaldiation});
+      required this.valuevaldiation,
+      required this.foucusnode});
   String? hinttext;
   String? labeltext;
   FormFieldValidator<String> valuevaldiation;
+  FocusNode? foucusnode;
   Function(dynamic)? onchanged;
   TextInputType? fieldtype;
   TextEditingController? controller;
   @override
   Widget build(BuildContext context) {
     return TextFormField(
+      focusNode: foucusnode,
       controller: controller,
       keyboardType: fieldtype,
       validator: valuevaldiation,
@@ -24,11 +27,11 @@ class customtextformfield extends StatelessWidget {
       decoration: InputDecoration(
           labelText: labeltext,
           hintText: hinttext,
-          hintStyle: TextStyle(color: Colors.grey),
-          enabledBorder: OutlineInputBorder(
+          hintStyle: const TextStyle(color: Colors.grey),
+          enabledBorder: const OutlineInputBorder(
               borderSide:
                   BorderSide(color: Color.fromARGB(255, 233, 221, 221))),
-          border: OutlineInputBorder(
+          border: const OutlineInputBorder(
               borderSide:
                   BorderSide(color: Color.fromARGB(255, 233, 216, 216)))),
     );

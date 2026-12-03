@@ -1,18 +1,21 @@
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
-import 'package:pregancy/generated/l10n.dart';
-import 'package:pregancy/patient/HomePatientscrrens/analysis.dart';
+
+import 'package:pregancy/patient/HomePatientscrrens/UploadAnalysis.dart';
 import 'package:pregancy/patient/HomePatientscrrens/kickcounter.dart';
-import 'package:pregancy/patient/HomePatientscrrens/notes/mainnote.dart';
+
+import 'package:pregancy/patient/HomePatientscrrens/notes/NotesView.dart';
 
 import 'package:pregancy/patient/HomePatientscrrens/qusetions.dart';
-import 'package:pregancy/patient/screens/reservations/reservations.dart';
-import 'package:pregancy/patient/screens/reservations/rservationrole.dart';
+import 'package:pregancy/patient/HomePatientscrrens/reservations/rservationrole.dart';
 
 import '../../doctor/house_weidghets/custtom_card.dart';
 import 'guide.dart';
 
 class HomePatient extends StatelessWidget {
   static String houseid = 'housepatient';
+
+  const HomePatient({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -24,8 +27,8 @@ class HomePatient extends StatelessWidget {
             // mainAxisAlignment: MainAxisAlignment.spaceEvenly,
             children: [
               custtomcard(
-                cardimage: 'assets/images/guide.jpeg',
-                text: AppLocalizations.of(context).guide,
+                cardimage: 'assets/images/guide.png',
+                text: 'guide'.tr(),
                 onTap: () {
                   Navigator.pushNamed(
                     context,
@@ -35,9 +38,9 @@ class HomePatient extends StatelessWidget {
               ),
               custtomcard(
                 cardimage: 'assets/images/notes.jpeg',
-                text: AppLocalizations.of(context).notes,
+                text: 'notes'.tr(),
                 onTap: () {
-                  Navigator.pushNamed(context, mainnote.mainnoteid);
+                  Navigator.pushNamed(context, NotesView.mainnoteid);
                 },
               )
             ],
@@ -49,7 +52,7 @@ class HomePatient extends StatelessWidget {
             children: [
               custtomcard(
                 cardimage: 'assets/images/reservations.jpeg',
-                text: AppLocalizations.of(context).resevations,
+                text: 'reservations'.tr(),
                 onTap: () {
                   Navigator.pushNamed(
                       context, reservarionrole.reservarionroleid);
@@ -57,11 +60,11 @@ class HomePatient extends StatelessWidget {
               ),
               custtomcard(
                 cardimage: 'assets/images/analysis.jpeg',
-                text: AppLocalizations.of(context).analysis,
+                text: 'analysis'.tr(),
                 onTap: () {
                   Navigator.pushNamed(
                     context,
-                    analysis.analysisid,
+                    Uplaodanalysis.analysisid,
                   );
                 },
               )
@@ -74,7 +77,7 @@ class HomePatient extends StatelessWidget {
             children: [
               custtomcard(
                 cardimage: 'assets/images/questions.jpeg',
-                text: AppLocalizations.of(context).questions,
+                text: 'questions'.tr(),
                 onTap: () {
                   Navigator.pushNamed(
                     context,
@@ -84,7 +87,7 @@ class HomePatient extends StatelessWidget {
               ),
               custtomcard(
                 cardimage: 'assets/images/kick.jpg',
-                text: AppLocalizations.of(context).kickounter,
+                text: 'kickcounter'.tr(),
                 onTap: () {
                   Navigator.pushNamed(
                     context,

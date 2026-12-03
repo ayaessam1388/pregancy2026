@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:pregancy/patient/constants.dart';
 
@@ -40,7 +39,7 @@ class custtomcard extends StatelessWidget {
               ),
               Text(
                 text,
-                style: TextStyle(fontWeight: FontWeight.bold),
+                style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ],
           ),

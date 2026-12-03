@@ -1,4 +1,4 @@
-import 'package:cloud_firestore/cloud_firestore.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
@@ -25,7 +25,7 @@ class _calendarState extends State<calendar> {
   final titleController = TextEditingController();
   final descpController = TextEditingController();
 
-  CalendarFormat _calendarFormat = CalendarFormat.month;
+  final CalendarFormat _calendarFormat = CalendarFormat.month;
 
   late Map<DateTime, List<MyEvents>> mySelectedEvents;
   //late Map<String, List<dynamic>> x;
@@ -61,7 +61,7 @@ class _calendarState extends State<calendar> {
             Card(
               margin: const EdgeInsets.all(8.0),
               elevation: 5.0,
-              shape: RoundedRectangleBorder(
+              shape: const RoundedRectangleBorder(
                 borderRadius: BorderRadius.all(
                   Radius.circular(10),
                 ),
@@ -172,15 +172,16 @@ class _calendarState extends State<calendar> {
                 return ListTile(
                   leading: const Icon(
                     Icons.done,
+
                     color: kprimarycolor,
                   ),
                   title: Padding(
                     padding: const EdgeInsets.only(bottom: 8.0),
                     child:
-                        Text('Event Title:   ${state.eventlist!.eventTitle}'),
+                        Text('${'eventtitle'.tr()} ${state.eventlist!.eventTitle}'),
                   ),
                   subtitle:
-                      Text('Description:   ${state.eventlist!.eventDescp}'),
+                      Text('${'eventDescription '.tr()} ${state.eventlist!.eventDescp}'),
                 );
               } else {
                 return Container();
@@ -206,7 +207,7 @@ class _calendarState extends State<calendar> {
       floatingActionButton: FloatingActionButton.extended(
         backgroundColor: kprimarycolor,
         onPressed: () => _showAddEventDialog(),
-        label: const Text('Add Event'),
+        label:  Text('addevent'.tr()),
       ),
     );
   }
@@ -215,29 +216,29 @@ class _calendarState extends State<calendar> {
     await showDialog(
         context: context,
         builder: (context) => AlertDialog(
-              title: const Text(
-                'New Event',
-                style: TextStyle(color: kprimarycolor),
+              title:  Text(
+                'NewEvent'.tr(),
+                style: const TextStyle(color: kprimarycolor),
               ),
               content: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   addeventTextField(
-                      controller: titleController, hint: 'Enter Title'),
+                      controller: titleController, hint: 'entertitle'.tr()),
                   const SizedBox(
                     height: 20.0,
                   ),
                   addeventTextField(
-                      controller: descpController, hint: 'Enter Description'),
+                      controller: descpController, hint: 'enterDescription'.tr()),
                 ],
               ),
               actions: [
                 TextButton(
                   onPressed: () => Navigator.pop(context),
-                  child: const Text(
-                    'Cancel',
-                    style: TextStyle(color: kprimarycolor),
+                  child:  Text(
+                    'cancel'.tr(),
+                    style: const TextStyle(color: kprimarycolor),
                   ),
                 ),
                 TextButton(
@@ -245,9 +246,9 @@ class _calendarState extends State<calendar> {
                     if (titleController.text.isEmpty &&
                         descpController.text.isEmpty) {
                       ScaffoldMessenger.of(context).showSnackBar(
-                        const SnackBar(
-                          content: Text('Please enter title & description'),
-                          duration: Duration(seconds: 3),
+                         SnackBar(
+                          content: Text('Pleaseentertitledescription'.tr()),
+                          duration: const Duration(seconds: 3),
                         ),
                       );
                       //Navigator.pop(context);
@@ -278,9 +279,9 @@ class _calendarState extends State<calendar> {
                       return;
                     }
                   },
-                  child: const Text(
-                    'Add',
-                    style: TextStyle(color: kprimarycolor),
+                  child:  Text(
+                    'Add'.tr(),
+                    style: const TextStyle(color: kprimarycolor),
                   ),
                 ),
               ],
