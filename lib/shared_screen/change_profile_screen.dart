@@ -223,166 +223,163 @@ class ChangePatientProfile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return BlocProvider(
-      create: (context) => PatientprofileCubit()..getpatientdata(),
-      child: Scaffold(
-        appBar: AppBar(
-          automaticallyImplyLeading: true,
-          title:  Text('changeprofile'.tr()),
-          backgroundColor: kprimarycolor,
-        ),
-        body: BlocConsumer<PatientprofileCubit, PatientprofileState>(
-          listener: (context, state) {},
-          builder: (context, state) {
-            // var Cubit = BlocProvider.of<PatientprofileCubit>(context);
-            return SingleChildScrollView(
-              child: Padding(
-                padding: const EdgeInsets.all(40.0),
-                child: Form(
-                  key: formkey,
-                  child: Column(
-                    children: [
-                      const Row(
-                        children: [
-                          CircleAvatar(
-                            radius: 50,
-                            backgroundColor: Colors.grey,
-                            child: Icon(
-                              Icons.person,
-                              color: Colors.white,
-                              size: 50,
-                            ),
+    return Scaffold(
+      appBar: AppBar(
+        automaticallyImplyLeading: true,
+        title:  Text('changeprofile'.tr()),
+        backgroundColor: kprimarycolor,
+      ),
+      body: BlocConsumer<PatientprofileCubit, PatientprofileState>(
+        listener: (context, state) {},
+        builder: (context, state) {
+          // var Cubit = BlocProvider.of<PatientprofileCubit>(context);
+          return SingleChildScrollView(
+            child: Padding(
+              padding: const EdgeInsets.all(40.0),
+              child: Form(
+                key: formkey,
+                child: Column(
+                  children: [
+                    const Row(
+                      children: [
+                        CircleAvatar(
+                          radius: 50,
+                          backgroundColor: Colors.grey,
+                          child: Icon(
+                            Icons.person,
+                            color: Colors.white,
+                            size: 50,
                           ),
-                          SizedBox(
-                            width: 45,
-                          ),
-                          //Text(),
-                          //name =  globalData.userData![("username")]
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      TextFormField(
-                        onFieldSubmitted: (value) {
-                          print(value);
-                        },
-                        onChanged: (value) {
-                          print(value);
-                        },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return 'namemustnotbeempty'.tr();
-                          }
-                          return null;
-                        },
-                        decoration:  InputDecoration(
-                          hintText: 'uusername'.tr(),
-                          border: const OutlineInputBorder(),
-                          prefixIcon: const Icon(Icons.edit),
                         ),
-                        controller:
+                        SizedBox(
+                          width: 45,
+                        ),
+                        //Text(),
+                        //name =  globalData.userData![("username")]
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    TextFormField(
+                      onFieldSubmitted: (value) {
+                        print(value);
+                      },
+                      onChanged: (value) {
+                        print(value);
+                      },
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'namemustnotbeempty'.tr();
+                        }
+                        return null;
+                      },
+                      decoration:  InputDecoration(
+                        hintText: 'uusername'.tr(),
+                        border: const OutlineInputBorder(),
+                        prefixIcon: const Icon(Icons.edit),
+                      ),
+                      controller:
+                          BlocProvider.of<PatientprofileCubit>(context)
+                              .usernameController,
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    TextFormField(
+                      onFieldSubmitted: (value) {
+                        print(value);
+                      },
+                      onChanged: (value) {
+                        print(value);
+                      },
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'e-mailmustnotbeempty'.tr();
+                        }
+                        return null;
+                      },
+                      decoration:  InputDecoration(
+                        hintText: 'email'.tr(),
+                        border: const OutlineInputBorder(),
+                        prefixIcon: const Icon(Icons.email_outlined),
+                      ),
+                      controller:
+                          BlocProvider.of<PatientprofileCubit>(context)
+                              .emailController,
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    TextFormField(
+                      keyboardType: TextInputType.visiblePassword,
+                      obscureText: true,
+                      onFieldSubmitted: (value) {
+                        print(value);
+                      },
+                      onChanged: (value) {
+                        print(value);
+                      },
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return 'passwordmustnotbeempty'.tr();
+                        }
+                        return null;
+                      },
+                      decoration:  InputDecoration(
+                        hintText: 'password'.tr(),
+                        prefixIcon: const Icon(
+                          Icons.lock,
+                        ),
+                        suffixIcon: const Icon(
+                          Icons.remove_red_eye_rounded,
+                        ),
+                        border: const OutlineInputBorder(),
+                      ),
+                      controller:
+                          BlocProvider.of<PatientprofileCubit>(context)
+                              .passwordController,
+                      //onFieldSubmitted:(value){
+                      //print(value);//},
+                    ),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(20.0),
+                      child: Container(
+                        alignment: AlignmentDirectional.center,
+                        width: 100,
+                        color: kprimarycolor,
+                        child: MaterialButton(
+                          onPressed: () {
                             BlocProvider.of<PatientprofileCubit>(context)
-                                .usernameController,
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      TextFormField(
-                        onFieldSubmitted: (value) {
-                          print(value);
-                        },
-                        onChanged: (value) {
-                          print(value);
-                        },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return 'e-mailmustnotbeempty'.tr();
-                          }
-                          return null;
-                        },
-                        decoration:  InputDecoration(
-                          hintText: 'email'.tr(),
-                          border: const OutlineInputBorder(),
-                          prefixIcon: const Icon(Icons.email_outlined),
-                        ),
-                        controller:
+                                .updateProfile(context);
                             BlocProvider.of<PatientprofileCubit>(context)
-                                .emailController,
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      TextFormField(
-                        keyboardType: TextInputType.visiblePassword,
-                        obscureText: true,
-                        onFieldSubmitted: (value) {
-                          print(value);
-                        },
-                        onChanged: (value) {
-                          print(value);
-                        },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return 'passwordmustnotbeempty'.tr();
-                          }
-                          return null;
-                        },
-                        decoration:  InputDecoration(
-                          hintText: 'password'.tr(),
-                          prefixIcon: const Icon(
-                            Icons.lock,
-                          ),
-                          suffixIcon: const Icon(
-                            Icons.remove_red_eye_rounded,
-                          ),
-                          border: const OutlineInputBorder(),
-                        ),
-                        controller:
-                            BlocProvider.of<PatientprofileCubit>(context)
-                                .passwordController,
-                        //onFieldSubmitted:(value){
-                        //print(value);//},
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(20.0),
-                        child: Container(
-                          alignment: AlignmentDirectional.center,
-                          width: 100,
-                          color: kprimarycolor,
-                          child: MaterialButton(
-                            onPressed: () {
-                              BlocProvider.of<PatientprofileCubit>(context)
-                                  .updateProfile(context);
-                              BlocProvider.of<PatientprofileCubit>(context)
-                                  .resetEmail(
-                                      BlocProvider.of<PatientprofileCubit>(
-                                              context)
-                                          .emailController
-                                          .toString());
-                            },
-                            child: const Text(
-                              // state is UpdateProfileLoading?
-                              'Update',
-                              //     : 'Please Wait',
-                              style: TextStyle(
-                                  fontWeight: FontWeight.bold,
-                                  fontSize: 18,
-                                  color: Colors.white),
-                            ),
+                                .resetEmail(
+                                    BlocProvider.of<PatientprofileCubit>(
+                                            context)
+                                        .emailController
+                                        .toString());
+                          },
+                          child: const Text(
+                            // state is UpdateProfileLoading?
+                            'Update',
+                            //     : 'Please Wait',
+                            style: TextStyle(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 18,
+                                color: Colors.white),
                           ),
                         ),
-                      )
-                    ],
-                  ),
+                      ),
+                    )
+                  ],
                 ),
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }

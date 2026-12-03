@@ -44,7 +44,7 @@ class NavgationCubitPatient extends Cubit<NavgationPatientState> {
   List<Widget> Screens = [
     const HomePatient(),
     const calendar(),
-    const PredectionPatient(),
+     PredectionPatient(),
     const emergency(),
     const profilepatient(),
   ];

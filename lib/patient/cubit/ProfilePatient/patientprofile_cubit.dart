@@ -62,25 +62,19 @@ class PatientprofileCubit extends Cubit<PatientprofileState> {
       emit(UpdateProfileFail());
     });
   }
+Future<String> resetEmail(String newEmail) async {
+  final firebaseUser = FirebaseAuth.instance.currentUser;
 
-  Future resetEmail(String newEmail) async {
-    String message;
-    User? firebaseUser = FirebaseAuth.instance.currentUser;
-    firebaseUser!
-        .updateEmail(newEmail)
-        .then(
-          (value) => message = 'Success',
-        )
-        .catchError((onError) => message = 'error');
-    return message;
+  if (firebaseUser == null) {
+    return 'error';
   }
-  getpatientdata(){
-    profileref.get().then((value) {
-    try {
-    usernameController.text = (value.data() as Map)["username"];
-    emailController.text = (value.data() as Map)["email"];
-  passwordController.text = (value.data() as Map)["password"];
-    } catch (e) {}
-    });
+
+  try {
+    await firebaseUser.updateEmail(newEmail);
+    return 'Success';
+  } catch (e) {
+    return 'error';
   }
+}
+      
 }

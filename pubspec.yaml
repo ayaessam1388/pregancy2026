@@ -19,7 +19,7 @@ publish_to: "none" # Remove this line if you wish to publish to pub.dev
 version: 1.0.0+1
 
 environment:
-  sdk: ">=2.19.6 <3.0.0"
+  sdk: ">=3.9.0 <4.0.0"
 
 # Dependencies specify other packages that your package needs in order to work.
 # To automatically upgrade your package dependencies to the latest versions
@@ -43,25 +43,25 @@ dependencies:
 
   flutter_phone_direct_caller: null
   flutter_secure_storage: null
-  geocoding: null
+  geocoding: ^4.0.0
   geolocator: null
-  google_maps_flutter: null
-  image_picker: null
+  google_maps_flutter: ^2.14.2
+  image_picker: ^1.2.2
   intl_translation: null
   omni_datetime_picker: null
   open_file: null
-  path_provider: null
+  path_provider: ^2.1.5
   provider: null
-  shared_preferences: null
+  shared_preferences: ^2.5.5
   sizer: null
   syncfusion_flutter_pdf: null
   table_calendar: null
   time_range_picker: null
-  url_launcher: null
+  url_launcher: ^6.3.2
   uuid: null
   easy_localization: ^3.0.4
   firebase_ml_model_downloader: ^0.2.4+10
-  tflite_flutter: ^0.10.4
+  tflite_flutter: ^0.11.0
 
 flutter_intl:
   enabled: true
@@ -73,6 +73,12 @@ dev_dependencies:
   flutter_launcher_icons: ^0.13.1
   flutter_test:
     sdk: flutter
+
+dependency_overrides:
+  flutter_plugin_android_lifecycle: 2.0.32
+  google_maps_flutter_android: 2.18.4
+  url_launcher_android: 6.3.29
+  win32: ^5.5.1
 
 
 flutter_launcher_icons:

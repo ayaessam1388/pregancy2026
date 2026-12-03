@@ -1,5 +1,3 @@
-import 'dart:typed_data';
-
 import 'package:easy_localization/easy_localization.dart';
 import 'package:firebase_ml_model_downloader/firebase_ml_model_downloader.dart';
 import 'package:flutter/material.dart';
@@ -40,9 +38,6 @@ class _predectionState extends State<predection> {
   TextEditingController SerumCreatinine = TextEditingController();
   TextEditingController HDL = TextEditingController();
 
-  TextEditingController BloodSugar = TextEditingController();
-  TextEditingController BodyTemperature = TextEditingController();
-  TextEditingController HeartRate = TextEditingController();
   FocusNode age = FocusNode();
   FocusNode Email = FocusNode();
   FocusNode famHisto = FocusNode();
@@ -60,17 +55,67 @@ class _predectionState extends State<predection> {
   FocusNode serumCreatinine = FocusNode();
   FocusNode hDL = FocusNode();
 
-  FocusNode bloodSugar = FocusNode();
-  FocusNode bodyTemperature = FocusNode();
-  FocusNode heartRate = FocusNode();
-  late Interpreter interpreter;
+  // Null until the model has been downloaded and loaded.
+  Interpreter? _interpreter;
+  bool _isLoading = false;
+
+  // EarlyDetectionV2 output order (same order used in training):
+  // [other, diabetes, preeclampsia, anemia]
+  static const List<String> _labels = [
+    'Other risk',
+    'Diabetes risk',
+    'Pre-eclampsia risk',
+    'Anemia risk',
+  ];
+  static const List<IconData> _icons = [
+    Icons.info_rounded,
+    Icons.bloodtype_rounded,
+    Icons.warning_amber_rounded,
+    Icons.water_drop_rounded,
+  ];
+  static const List<Color> _colors = [
+    Color(0xFF546E7A), // other
+    Color(0xFFEF6C00), // diabetes
+    Color(0xFFD32F2F), // pre-eclampsia
+    Color(0xFF8E24AA), // anemia
+  ];
 
   @override
   void initState() {
     super.initState();
-    // Call the model function to download and initialize the TensorFlow Lite model
-    model();
+    _loadModel();
   }
+
+  @override
+  void dispose() {
+    _interpreter?.close();
+    super.dispose();
+  }
+
+  Future<void> _loadModel() async {
+    try {
+      final customModel = await FirebaseModelDownloader.instance.getModel(
+        "EarlyDetectionV2",
+        FirebaseModelDownloadType.localModel,
+        FirebaseModelDownloadConditions(
+          iosAllowsCellularAccess: true,
+          iosAllowsBackgroundDownloading: false,
+          androidChargingRequired: false,
+          androidWifiRequired: false,
+          androidDeviceIdleRequired: false,
+        ),
+      );
+      final interpreter = Interpreter.fromFile(customModel.file);
+      if (!mounted) {
+        interpreter.close();
+        return;
+      }
+      _interpreter = interpreter;
+    } catch (error) {
+      debugPrint('EARLY_MODEL_LOAD_ERROR: $error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -85,68 +130,48 @@ class _predectionState extends State<predection> {
             key: formkey,
             child: Column(
               children: [
+                if (_isLoading) ...[
+                  const LinearProgressIndicator(),
+                  const SizedBox(height: 16),
+                ],
                 predectiondoctorweidget(
-                    Age: Age,
-                    email: email,
-                    FamHisto: FamHisto,
-                    ChronicHtn: ChronicHtn,
-                    ChronicDiabetes: ChronicDiabetes,
-                    BMI: BMI,
-                    SysBp: SysBp,
-                    DiaBp: DiaBp,
-                    Hb: Hb,
-                    Hematocrit: Hematocrit,
-                    MCH: MCH,
-                    MCHC: MCHC,
-                    MCV: MCV,
-                    Platelet: Platelet,
-                    SerumCreatinine: SerumCreatinine,
-                    HDL: HDL,
-
-                    age: age,
-                    Email: Email,
-                    famHisto: famHisto,
-                    chronicHtn: chronicHtn,
-                    chronicDiabetes: chronicDiabetes,
-                    bMI: bMI,
-                    sysBp: sysBp,
-                    diaBp: diaBp,
-                    hb: hb,
-                    hematocrit: hematocrit,
-                    mCH: mCH,
-                    mCHC: mCHC,
-                    mCV: mCV,
-                    platelet: platelet,
-                    serumCreatinine: serumCreatinine,
-                    hDL: hDL,
-              ),
+                  Age: Age,
+                  email: email,
+                  FamHisto: FamHisto,
+                  ChronicHtn: ChronicHtn,
+                  ChronicDiabetes: ChronicDiabetes,
+                  BMI: BMI,
+                  SysBp: SysBp,
+                  DiaBp: DiaBp,
+                  Hb: Hb,
+                  Hematocrit: Hematocrit,
+                  MCH: MCH,
+                  MCHC: MCHC,
+                  MCV: MCV,
+                  Platelet: Platelet,
+                  SerumCreatinine: SerumCreatinine,
+                  HDL: HDL,
+                  age: age,
+                  Email: Email,
+                  famHisto: famHisto,
+                  chronicHtn: chronicHtn,
+                  chronicDiabetes: chronicDiabetes,
+                  bMI: bMI,
+                  sysBp: sysBp,
+                  diaBp: diaBp,
+                  hb: hb,
+                  hematocrit: hematocrit,
+                  mCH: mCH,
+                  mCHC: mCHC,
+                  mCV: mCV,
+                  platelet: platelet,
+                  serumCreatinine: serumCreatinine,
+                  hDL: hDL,
+                ),
                 custoumbutton(
                     onTap: () {
-                      const Text('Patient At low risk for anemia');
-
                       if (formkey.currentState!.validate()) {
-                        BlocProvider.of<PredictionDoctorCubit>(context)
-                            .predictionform(
-                                Age: Age.text,
-                                FamHisto: FamHisto.text,
-                                ChronicHtn: ChronicHtn.text,
-                                ChronicDiabetes: ChronicDiabetes.text,
-                                BMI: BMI.text,
-                                SysBp: SysBp.text,
-                                DiaBp: DiaBp.text,
-                                Hb: Hb.text,
-                                Hematocrit: Hematocrit.text,
-                                MCH: MCH.text,
-                                MCHC: MCHC.text,
-                                MCV: MCV.text,
-                                Platelet: Platelet.text,
-                                SerumCreatinine: SerumCreatinine.text,
-                                HDL: HDL.text,
-                                email: email.text);
-                        performPrediction();
-                        Future.delayed(const Duration(seconds: 2), () {
-                          Navigator.pushNamed(context, DoctorLayout.homeid);
-                        });
+                        _onPredictPressed();
                       } else {
                         if (Age.text.isEmpty) {
                           age.requestFocus();
@@ -162,6 +187,8 @@ class _predectionState extends State<predection> {
                           sysBp.requestFocus();
                         } else if (DiaBp.text.isEmpty) {
                           diaBp.requestFocus();
+                        } else if (Hb.text.isEmpty) {
+                          hb.requestFocus();
                         } else if (Hematocrit.text.isEmpty) {
                           hematocrit.requestFocus();
                         } else if (MCH.text.isEmpty) {
@@ -181,7 +208,7 @@ class _predectionState extends State<predection> {
                         }
                       }
                     },
-                    text: 'predict')
+                    text: 'predict'.tr())
               ],
             ),
           ),
@@ -189,141 +216,170 @@ class _predectionState extends State<predection> {
       ),
     );
   }
-  // void performPrediction() {
-  //   // Prepare input data for the model
-  //   final inputData = Float32List.fromList([
-  //     double.parse(Age.text),
-  //     double.parse(FamHisto.text),
-  //     double.parse(ChronicHtn.text),
-  //     double.parse(ChronicDiabetes.text),
-  //     double.parse(BMI.text),
-  //     double.parse(SysBp.text),
-  //     double.parse(DiaBp.text),
-  //     double.parse(Hb.text),
-  //     double.parse(Hematocrit.text),
-  //     double.parse(MCH.text),
-  //     double.parse(MCHC.text),
-  //     double.parse(MCV.text),
-  //     double.parse(Platelet.text),
-  //     double.parse(SerumCreatinine.text),
-  //     double.parse(HDL.text),
-  //     double.parse(BloodSugar.text),
-  //     double.parse(BodyTemperature.text),
-  //     double.parse(HeartRate.text),
-  //   ]);
-  //
-  //   // Convert Float32List to Uint8List
-  //   final inputUint8List = Uint8List.view(inputData.buffer);
-  //
-  //   // Assuming you have initialized the 'interpreter' instance
-  //   interpreter.allocateTensors();
-  //   interpreter.getInputTensor(0).data = inputUint8List;
-  //   interpreter.invoke();
-  //
-  //   // Retrieve output tensor data
-  //   final outputData = interpreter.getOutputTensor(0).data;
-  //
-  //   // Process the output data
-  //   // For example, display the prediction result
-  //   displayPredictionResult(outputData);
-  // }
-  void performPrediction() {
-    // Prepare input data for the model
-    final inputData = Float32List.fromList([
-      double.parse(Age.text),
-      // Assuming other fields are double values
-      double.parse(SysBp.text),
-      double.parse(DiaBp.text),
-      // Convert string value to double if applicable, otherwise use a default value
-      FamHisto.text.isNotEmpty ? 1.0 : 0.0, // Example: If not empty, assign 1.0, otherwise assign 0.0
-      double.parse(ChronicHtn.text),
-      double.parse(ChronicDiabetes.text),
-      double.parse(BMI.text),
-      double.parse(Hb.text),
-      double.parse(Hematocrit.text),
-      double.parse(MCH.text),
-      double.parse(MCHC.text),
-      double.parse(MCV.text),
-      double.parse(Platelet.text),
-      double.parse(SerumCreatinine.text),
-      double.parse(HDL.text),
 
-    ]);
-
-    // Convert Float32List to Uint8List
-    final inputUint8List = Uint8List.view(inputData.buffer);
-
-    // Assuming you have initialized the 'interpreter' instance
-    interpreter.allocateTensors();
-    interpreter.getInputTensor(0).data = inputUint8List;
-    interpreter.invoke();
-
-    // Retrieve output tensor data
-    final outputData = interpreter.getOutputTensor(0).data;
-
-    // Process the output data
-    // For example, display the prediction result
-    displayPredictionResult(outputData);
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
 
-  void displayPredictionResult(Uint8List outputData) {
-    // Convert the list of bytes into a list of doubles
-    final List<double> probabilities = outputData.map((byte) => byte / 255.0).toList();
+  void _clearFields() {
+    Age.clear();
+    email.clear();
+    FamHisto.clear();
+    ChronicHtn.clear();
+    ChronicDiabetes.clear();
+    BMI.clear();
+    SysBp.clear();
+    DiaBp.clear();
+    Hb.clear();
+    Hematocrit.clear();
+    MCH.clear();
+    MCHC.clear();
+    MCV.clear();
+    Platelet.clear();
+    SerumCreatinine.clear();
+    HDL.clear();
+    formkey.currentState?.reset();
+  }
 
-    // Assuming you have a list of class labels
-    final List<String> classLabels = ['Patient at high risk of Diabetes', 'Patient at high risk of pre-eclampsia' , 'Patient at high risk of anemia','Patient has another risk']; // Replace with your actual class labels
-// Replace with your actual class labels
-
-    // Find the index of the class with the highest probability
-    final int predictedClassIndex = probabilities.indexOf(probabilities.reduce((curr, next) => curr > next ? curr : next));
-
-    // Get the predicted class label
-    final String predictedClassLabel = classLabels[predictedClassIndex];
-
-    // Display prediction result in an AlertDialog
-    showDialog(
+  Future<void> _showResultDialog(int index) {
+    final color = _colors[index];
+    return showDialog<void>(
       context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Prediction Result'),
-          content: Text('Prediction: $predictedClassLabel'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text('OK'),
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        contentPadding: const EdgeInsets.fromLTRB(24, 28, 24, 8),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 36,
+              backgroundColor: color.withAlpha(30),
+              child: Icon(_icons[index], size: 42, color: color),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              'Prediction Result',
+              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              _labels[index],
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              'Estimate only. Please consult a doctor.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: Colors.grey[500]),
             ),
           ],
-        );
-      },
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
     );
   }
-  void model() {
-    FirebaseModelDownloader.instance
-        .getModel(
-      "EarlyDetection",
-      FirebaseModelDownloadType.localModel,
-      FirebaseModelDownloadConditions(
-        iosAllowsCellularAccess: true,
-        iosAllowsBackgroundDownloading: false,
-        androidChargingRequired: false,
-        androidWifiRequired: false,
-        androidDeviceIdleRequired: false,
-      ),
-    )
-        .then((customModel) {
-      // Download complete. Depending on your app, you could enable the ML
-      // feature, or switch from the local model to the remote model, etc.
 
-      // The CustomModel object contains the local path of the model file,
-      // which you can use to instantiate a TensorFlow Lite interpreter.
-      final localModelPath = customModel.file;
+  Future<void> _onPredictPressed() async {
+    if (_isLoading) return;
 
-      // Instantiate a TensorFlow Lite interpreter
-      interpreter = Interpreter.fromFile(localModelPath);
-    });
+    final interpreter = _interpreter;
+    if (interpreter == null) {
+      _showMessage('The model is still loading. Please try again in a moment.');
+      return;
+    }
+
+    // Input order must match training exactly:
+    // Age, FamHisto, ChronicHtn, ChronicDiabetes, BMI, SysBp, DiaBp, Hb,
+    // Hematocrit, MCH, MCHC, MCV, Platelet, SerumCreatinine, HDL
+    final parsed = <double?>[
+      double.tryParse(Age.text.trim()),
+      double.tryParse(FamHisto.text.trim()),
+      double.tryParse(ChronicHtn.text.trim()),
+      double.tryParse(ChronicDiabetes.text.trim()),
+      double.tryParse(BMI.text.trim()),
+      double.tryParse(SysBp.text.trim()),
+      double.tryParse(DiaBp.text.trim()),
+      double.tryParse(Hb.text.trim()),
+      double.tryParse(Hematocrit.text.trim()),
+      double.tryParse(MCH.text.trim()),
+      double.tryParse(MCHC.text.trim()),
+      double.tryParse(MCV.text.trim()),
+      double.tryParse(Platelet.text.trim()),
+      double.tryParse(SerumCreatinine.text.trim()),
+      double.tryParse(HDL.text.trim()),
+    ];
+    if (parsed.any((v) => v == null)) {
+      _showMessage('Please enter valid numbers in all fields.');
+      return;
+    }
+    final values = parsed.map((v) => v!).toList();
+
+    FocusScope.of(context).unfocus();
+    setState(() => _isLoading = true);
+
+    try {
+      final input = [values];
+      final output = List.generate(1, (_) => List<double>.filled(4, 0.0));
+      interpreter.run(input, output);
+
+      final scores = output[0]; // [other, diabetes, preeclampsia, anemia]
+      debugPrint('EARLY_INPUT: $values');
+      debugPrint('EARLY_SCORES: $scores');
+
+      var best = 0;
+      for (var i = 1; i < scores.length; i++) {
+        if (scores[i] > scores[best]) best = i;
+      }
+      final label = _labels[best];
+
+      // Save the form together with the result so it can be shown later
+      // in the history.
+      await BlocProvider.of<PredictionDoctorCubit>(context).predictionform(
+          Age: Age.text,
+          email: email.text,
+          FamHisto: FamHisto.text,
+          ChronicHtn: ChronicHtn.text,
+          ChronicDiabetes: ChronicDiabetes.text,
+          BMI: BMI.text,
+          SysBp: SysBp.text,
+          DiaBp: DiaBp.text,
+          Hb: Hb.text,
+          Hematocrit: Hematocrit.text,
+          MCH: MCH.text,
+          MCHC: MCHC.text,
+          MCV: MCV.text,
+          Platelet: Platelet.text,
+          SerumCreatinine: SerumCreatinine.text,
+          HDL: HDL.text,
+          prediction: label);
+
+      // Empty the fields so they are clean if the user comes back.
+      _clearFields();
+
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      await _showResultDialog(best);
+
+      if (!mounted) return;
+      Navigator.pushNamed(context, DoctorLayout.homeid);
+    } catch (error, stackTrace) {
+      debugPrint('EARLY_PREDICTION_ERROR: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      _showMessage('Could not run the model.');
+    } finally {
+      if (mounted && _isLoading) setState(() => _isLoading = false);
+    }
   }
 }
-
-

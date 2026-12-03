@@ -15,8 +15,7 @@ class PredectionpatientbynurseCubit
   CollectionReference predictionPatientbynurse = FirebaseFirestore.instance
       .collection(kpredictionPatientbynursecollection);
   var curentuser = FirebaseAuth.instance;
-  DateTime now = DateTime.now();
-  void predictionform(
+  Future<void> predictionform(
       {required String? Age,
       required String? SysBp,
       required String? DiaBp,
@@ -24,8 +23,9 @@ class PredectionpatientbynurseCubit
       required String? BodyTemperature,
       required String? HeartRate,
       required String? name,
-      required String? email}) {
-    predictionPatientbynurse.add({
+      required String? email,
+      String? prediction}) async {
+    await predictionPatientbynurse.add({
       'email': email,
       'Age': Age,
       'SysBp': SysBp,
@@ -34,7 +34,8 @@ class PredectionpatientbynurseCubit
       'BodyTemperature': BodyTemperature,
       'HeartRate': HeartRate,
       'uId': curentuser.currentUser!.uid,
-      'time': now,
+      'prediction': prediction,
+      'time': DateTime.now(),
       'name': name
     });
   }

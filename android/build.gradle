@@ -1,16 +1,3 @@
-buildscript {
-    ext.kotlin_version = '1.7.10'
-    repositories {
-        google()
-        mavenCentral()
-    }
-
-    dependencies {
-        classpath 'com.android.tools.build:gradle:7.2.0'
-        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:$kotlin_version"
-    }
-}
-
 allprojects {
     repositories {
         google()
@@ -24,6 +11,41 @@ subprojects {
 }
 subprojects {
     project.evaluationDependsOn(':app')
+}
+subprojects { project ->
+    if (project.name == 'firebase_ml_model_downloader') {
+        project.plugins.withId('com.android.library') {
+            project.android {
+                buildFeatures {
+                    buildConfig true
+                }
+            }
+        }
+    }
+    if (project.name == 'flutter_phone_direct_caller') {
+        project.plugins.withId('com.android.library') {
+            project.android {
+                namespace 'com.yanisalfian.flutterphonedirectcaller'
+            }
+        }
+        project.afterEvaluate {
+            project.android.compileOptions {
+                sourceCompatibility JavaVersion.VERSION_17
+                targetCompatibility JavaVersion.VERSION_17
+            }
+            project.tasks.withType(org.gradle.api.tasks.compile.JavaCompile).configureEach {
+                sourceCompatibility = JavaVersion.VERSION_17
+                targetCompatibility = JavaVersion.VERSION_17
+            }
+        }
+    }
+    if (project.name == 'open_file') {
+        project.plugins.withId('com.android.library') {
+            project.android {
+                namespace 'com.crazecoder.openfile'
+            }
+        }
+    }
 }
 
 tasks.register("clean", Delete) {

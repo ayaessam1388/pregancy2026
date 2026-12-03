@@ -13,7 +13,6 @@ class PredectionPatientCubit extends Cubit<PredectionPatientState> {
   CollectionReference predictionPatient =
       FirebaseFirestore.instance.collection(kpredictionPatientcollection);
   var currentuser = FirebaseAuth.instance;
-  DateTime now = DateTime.now();
 
   Future<void> predictionform(
       {required String? Age,
@@ -21,7 +20,8 @@ class PredectionPatientCubit extends Cubit<PredectionPatientState> {
       required String? DiaBp,
       required String? BloodSugar,
       required String? BodyTemperature,
-      required String? HeartRate}) async {
+      required String? HeartRate,
+      String? prediction}) async {
     await predictionPatient.add({
       'email': CacheHelper.getData(
         key: 'email',
@@ -34,7 +34,8 @@ class PredectionPatientCubit extends Cubit<PredectionPatientState> {
       'BodyTemperature': BodyTemperature,
       'HeartRate': HeartRate,
       'uId': currentuser.currentUser!.uid,
-      'time': now
+      'prediction': prediction,
+      'time': DateTime.now()
     }).then((value) => getprectiondpatient(
           email: CacheHelper.getData(
             key: 'email',

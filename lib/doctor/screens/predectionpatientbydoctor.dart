@@ -1,20 +1,17 @@
-import 'dart:typed_data';
-
 import 'package:easy_localization/easy_localization.dart';
+import 'package:firebase_ml_model_downloader/firebase_ml_model_downloader.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:pregancy/doctor/cubit/peedectionpatientbydoctor_cubit/predectionpatientbydoctor_cubit.dart';
 import 'package:pregancy/doctor/screens/prediction.dart';
 import 'package:pregancy/doctor/weidgetes/predectionpatientbydoctor.dart';
 import 'package:tflite_flutter/tflite_flutter.dart';
-import 'package:firebase_ml_model_downloader/firebase_ml_model_downloader.dart';
+
 import '../weidgetes/custom_button.dart';
 import '../../patient/constants.dart';
 
 class predectionpatientbydoctor extends StatefulWidget {
   static String predectionpatientbydoctorid = 'predecpredectionpatientbydoctor';
-
-  const predectionpatientbydoctor({super.key});
 
   @override
   State<predectionpatientbydoctor> createState() =>
@@ -36,15 +33,59 @@ class _predectionpatientbydoctorState extends State<predectionpatientbydoctor> {
   FocusNode bodyTemperature = FocusNode();
   FocusNode heartRate = FocusNode();
 
-  // Initialize interpreter globally
-  late Interpreter interpreter;
+  // Null until the model has been downloaded and loaded.
+  Interpreter? _interpreter;
+  bool _isLoading = false;
+
+  // MaternalRiskV2 output order (same order used in training): [high, low, mid]
+  static const List<String> _labels = ['High risk', 'Low risk', 'Medium risk'];
+  static const List<IconData> _icons = [
+    Icons.warning_amber_rounded,
+    Icons.check_circle_rounded,
+    Icons.info_rounded,
+  ];
+  static const List<Color> _colors = [
+    Color(0xFFD32F2F), // high
+    Color(0xFF2E7D32), // low
+    Color(0xFFEF6C00), // medium
+  ];
 
   @override
   void initState() {
     super.initState();
-    // Call the model function to download and initialize the TensorFlow Lite model
-    model();
+    _loadModel();
   }
+
+  @override
+  void dispose() {
+    _interpreter?.close();
+    super.dispose();
+  }
+
+  Future<void> _loadModel() async {
+    try {
+      final customModel = await FirebaseModelDownloader.instance.getModel(
+        "MaternalRiskV2",
+        FirebaseModelDownloadType.localModel,
+        FirebaseModelDownloadConditions(
+          iosAllowsCellularAccess: true,
+          iosAllowsBackgroundDownloading: false,
+          androidChargingRequired: false,
+          androidWifiRequired: false,
+          androidDeviceIdleRequired: false,
+        ),
+      );
+      final interpreter = Interpreter.fromFile(customModel.file);
+      if (!mounted) {
+        interpreter.close();
+        return;
+      }
+      _interpreter = interpreter;
+    } catch (error) {
+      debugPrint('MATERNAL_MODEL_LOAD_ERROR: $error');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -58,6 +99,10 @@ class _predectionpatientbydoctorState extends State<predectionpatientbydoctor> {
           child: Form(
               key: formkey,
               child: Column(children: [
+                if (_isLoading) ...[
+                  const LinearProgressIndicator(),
+                  const SizedBox(height: 16),
+                ],
                 predectionpatientbydoctororpatientweidget(
                     Age: Age,
                     BloodSugar: BloodSugar,
@@ -73,22 +118,8 @@ class _predectionpatientbydoctorState extends State<predectionpatientbydoctor> {
                     heartRate: heartRate),
                 custoumbutton(
                     onTap: () {
-                      const Text('Patient at low risk');
                       if (formkey.currentState!.validate()) {
-                        BlocProvider.of<PredectionpatientbydoctorCubit>(context)
-                            .predictionform(
-                                Age: Age.text,
-                                SysBp: SysBp.text,
-                                DiaBp: DiaBp.text,
-                                BloodSugar: BloodSugar.text,
-                                BodyTemperature: BodyTemperature.text,
-                                HeartRate: HeartRate.text);
-
-
-                        performPrediction();
-                        Future.delayed(const Duration(seconds: 2), () {
-                          Navigator.pushNamed(context, predection.predectionid);
-                        });
+                        _onPredictPressed();
                       } else {
                         if (Age.text.isEmpty) {
                           age.requestFocus();
@@ -112,91 +143,150 @@ class _predectionpatientbydoctorState extends State<predectionpatientbydoctor> {
     );
   }
 
-
-  void performPrediction() {
-    // Prepare input data for the model
-    final inputData = Float32List.fromList([
-      double.parse(Age.text),
-      double.parse(SysBp.text),
-      double.parse(DiaBp.text),
-      double.parse(BloodSugar.text),
-      double.parse(BodyTemperature.text),
-      double.parse(HeartRate.text),
-    ]);
-
-    // Convert Float32List to Uint8List
-    final inputUint8List = Uint8List.view(inputData.buffer);
-
-    // Perform inference
-    interpreter.allocateTensors();
-    interpreter.getInputTensor(0).data = inputUint8List;
-    interpreter.invoke();
-
-    // Retrieve output tensor data
-    final outputData = interpreter.getOutputTensor(0).data;
-
-    // Process the output data
-    // For example, display the prediction result
-    print('output');
-    print(outputData);
-
-    displayPredictionResult(outputData);
+  void _showMessage(String message) {
+    if (!mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(message)));
   }
-  void displayPredictionResult(Uint8List outputData) {
-    // Convert the list of bytes into a list of doubles
-    final List<double> probabilities = outputData.map((byte) => byte / 255.0).toList();
 
-    // Assuming you have a list of class labels
-    final List<String> classLabels = ['Patient at low risk', 'Patient at medium risk', 'Patient at high risk']; // Replace with your actual class labels
+  void _clearFields() {
+    Age.clear();
+    SysBp.clear();
+    DiaBp.clear();
+    BloodSugar.clear();
+    BodyTemperature.clear();
+    HeartRate.clear();
+    formkey.currentState?.reset();
+  }
 
-    // Find the index of the class with the highest probability
-    final int predictedClassIndex = probabilities.indexOf(probabilities.reduce((curr, next) => curr > next ? curr : next));
-
-    // Get the predicted class label
-    final String predictedClassLabel = classLabels[predictedClassIndex];
-
-    // Display prediction result in an AlertDialog
-    showDialog(
+  Future<void> _showResultDialog(int index) {
+    final color = _colors[index];
+    return showDialog<void>(
       context: context,
-      builder: (BuildContext context) {
-        return AlertDialog(
-          title: const Text('Prediction Result'),
-          content: Text('Predicted Class: $predictedClassLabel'),
-          actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text('OK'),
+      builder: (dialogContext) => AlertDialog(
+        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
+        contentPadding: const EdgeInsets.fromLTRB(24, 28, 24, 8),
+        content: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            CircleAvatar(
+              radius: 36,
+              backgroundColor: color.withAlpha(30),
+              child: Icon(_icons[index], size: 42, color: color),
+            ),
+            const SizedBox(height: 18),
+            Text(
+              'Prediction Result',
+              style: TextStyle(fontSize: 14, color: Colors.grey[600]),
+            ),
+            const SizedBox(height: 6),
+            Text(
+              _labels[index],
+              textAlign: TextAlign.center,
+              style: TextStyle(
+                fontSize: 26,
+                fontWeight: FontWeight.bold,
+                color: color,
+              ),
+            ),
+            const SizedBox(height: 14),
+            Text(
+              'Estimate only. Please consult a doctor.',
+              textAlign: TextAlign.center,
+              style: TextStyle(fontSize: 12, color: Colors.grey[500]),
             ),
           ],
-        );
-      },
+        ),
+        actionsAlignment: MainAxisAlignment.center,
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('OK'),
+          ),
+        ],
+      ),
     );
   }
-  void model() {
-    FirebaseModelDownloader.instance
-        .getModel(
-      "MaternalRisk",
-      FirebaseModelDownloadType.localModel,
-      FirebaseModelDownloadConditions(
-        iosAllowsCellularAccess: true,
-        iosAllowsBackgroundDownloading: false,
-        androidChargingRequired: false,
-        androidWifiRequired: false,
-        androidDeviceIdleRequired: false,
-      ),
-    )
-        .then((customModel) {
-      // Download complete. Depending on your app, you could enable the ML
-      // feature, or switch from the local model to the remote model, etc.
 
-      // The CustomModel object contains the local path of the model file,
-      // which you can use to instantiate a TensorFlow Lite interpreter.
-      final localModelPath = customModel.file;
+  Future<void> _onPredictPressed() async {
+    if (_isLoading) return;
 
-      // Instantiate a TensorFlow Lite interpreter
-      interpreter = Interpreter.fromFile(localModelPath);
-    });
+    final interpreter = _interpreter;
+    if (interpreter == null) {
+      _showMessage('The model is still loading. Please try again in a moment.');
+      return;
+    }
+
+    final age = double.tryParse(Age.text.trim());
+    final sys = double.tryParse(SysBp.text.trim());
+    final dia = double.tryParse(DiaBp.text.trim());
+    var sugar = double.tryParse(BloodSugar.text.trim());
+    var temp = double.tryParse(BodyTemperature.text.trim());
+    final hr = double.tryParse(HeartRate.text.trim());
+
+    if (age == null ||
+        sys == null ||
+        dia == null ||
+        sugar == null ||
+        temp == null ||
+        hr == null) {
+      _showMessage('Please enter valid numbers in all fields.');
+      return;
+    }
+
+    // The model was trained with temperature in Celsius and blood sugar in
+    // mmol/L. If Fahrenheit or mg/dL was typed, convert automatically.
+    if (temp > 50) temp = (temp - 32) * 5 / 9; // Fahrenheit -> Celsius
+    if (sugar > 40) sugar = sugar / 18.0; // mg/dL -> mmol/L
+
+    FocusScope.of(context).unfocus();
+    setState(() => _isLoading = true);
+
+    try {
+      // Input order must match training:
+      // Age, SystolicBP, DiastolicBP, BS, BodyTemp(C), HeartRate
+      final input = [
+        [age, sys, dia, sugar, temp, hr]
+      ];
+      final output = List.generate(1, (_) => List<double>.filled(3, 0.0));
+      interpreter.run(input, output);
+
+      final scores = output[0]; // [high, low, mid]
+      debugPrint('MATERNAL_INPUT: ${input[0]}');
+      debugPrint('MATERNAL_SCORES: $scores');
+
+      var best = 0;
+      for (var i = 1; i < scores.length; i++) {
+        if (scores[i] > scores[best]) best = i;
+      }
+      final label = _labels[best];
+
+      // Save the form together with the result so it can be shown later
+      // in the history. (Requires the `prediction` parameter in the cubit.)
+      await BlocProvider.of<PredectionpatientbydoctorCubit>(context)
+          .predictionform(
+              Age: Age.text,
+              SysBp: SysBp.text,
+              DiaBp: DiaBp.text,
+              BloodSugar: BloodSugar.text,
+              BodyTemperature: BodyTemperature.text,
+              HeartRate: HeartRate.text,
+              prediction: label);
+
+      // Empty the fields so they are clean if the user comes back.
+      _clearFields();
+
+      if (!mounted) return;
+      setState(() => _isLoading = false);
+      await _showResultDialog(best);
+
+      if (!mounted) return;
+      Navigator.pushNamed(context, predection.predectionid);
+    } catch (error, stackTrace) {
+      debugPrint('MATERNAL_PREDICTION_ERROR: $error');
+      debugPrintStack(stackTrace: stackTrace);
+      _showMessage('Could not run the model.');
+    } finally {
+      if (mounted && _isLoading) setState(() => _isLoading = false);
+    }
   }
 }

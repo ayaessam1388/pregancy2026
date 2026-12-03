@@ -239,7 +239,7 @@ class pregancy extends StatelessWidget {
             NotesView.mainnoteid: (context) => const NotesView(),
             Login.logid: (context) => Login(),
             PredectionPatient.predectionPatientid: (context) =>
-                const PredectionPatient(),
+                 PredectionPatient(),
             pregancyform.pregancyformid: (context) => const pregancyform(),
             DoctorLayout.homeid: (context) => const DoctorLayout(),
             // doctor_registration.regidd: (context) => doctor_registration(),
@@ -269,7 +269,7 @@ class pregancy extends StatelessWidget {
             predectiondoctordata.predectiondoctordataid: (context) =>
                 const predectiondoctordata(),
             predectionpatientbydoctor.predectionpatientbydoctorid: (context) =>
-                const predectionpatientbydoctor(),
+                 predectionpatientbydoctor(),
             // changeprofileDoctor.changeprofileid: (context) => changeprofileDoctor(),
             // ChangeDoctorProfile.ChangeDoctorProfileid: (context) =>
             //     ChangeDoctorProfile(),
@@ -296,7 +296,7 @@ class pregancy extends StatelessWidget {
             profilenurse.profilenurseid: (context) => const profilenurse(),
             LayOutNurse.homenursepageid: (context) => const LayOutNurse(),
             predectionpatientbynurse.predectionpatientbynurseid: (context) =>
-                const predectionpatientbynurse(),
+                 predectionpatientbynurse(),
             predectiondoctorbynurse.predectiondoctorbynurseid: (context) =>
                 const predectiondoctorbynurse(),
             // ChangeNurseProfile.ChangeNurseProfileid: (context) =>

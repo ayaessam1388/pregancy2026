@@ -14,8 +14,7 @@ class PredictionDoctorCubit extends Cubit<PredictionDoctorState> {
   CollectionReference predictionDoctor =
       FirebaseFirestore.instance.collection(kpredictionDoctorcollection);
   var curentuser = FirebaseAuth.instance;
-  DateTime now = DateTime.now();
-  void predictionform({
+  Future<void> predictionform({
     required String? Age,
     required String? email,
     required String? FamHisto,
@@ -32,16 +31,19 @@ class PredictionDoctorCubit extends Cubit<PredictionDoctorState> {
     required String? Platelet,
     required String? SerumCreatinine,
     required String? HDL,
+    String? prediction,
 
     // required String? BloodSugar,
     // required String? BodyTemperature,
     // required String? HeartRate
-  }) {
-    predictionDoctor.add({
+  }) async {
+    await predictionDoctor.add({
       'Age': Age,
       'email': email,
-      'time': now,
+      'time': DateTime.now(),
       'FamHist': FamHisto,
+      'FamHisto': FamHisto, // the history model reads this key
+      'prediction': prediction,
       'ChronicHtn': ChronicHtn,
       'ChronicDiabetes': ChronicDiabetes,
       'BMI': BMI,
